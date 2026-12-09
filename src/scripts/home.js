@@ -14,6 +14,7 @@ import {
   revealLandingStack,
 } from './reveal-observer.js';
 import { bindVisibleInterval } from './visibility-interval.js';
+import { runWhenVisible } from './run-when-visible.js';
 import { mountHeroStaySearch } from '../components/home-hero-stay-search.js';
 
 function hydrateHomeImages() {
@@ -337,6 +338,21 @@ function initOutdoorsAutoslide(reducedQuery) {
 function initHomeStayCards() {
   const mount = document.querySelector('[data-home-stay-carousel]');
   if (!mount) return;
+  import('../data/published/accommodation-catalog.js').then((catalog) => {
+    catalog.accommodationRoomCards.slice(0, 3).forEach((room, i) => {
+      if (!room?.imageSrc) return;
+      if (i === 0) {
+        const link = document.createElement('link');
+        link.rel = 'preload';
+        link.as = 'image';
+        link.href = room.imageSrc;
+        document.head.append(link);
+      } else {
+        const img = new Image();
+        img.src = room.imageSrc;
+      }
+    });
+  });
   Promise.all([
     import('../data/published/accommodation-catalog.js'),
     import('../components/cards/accommodation-card.js'),
@@ -346,12 +362,12 @@ function initHomeStayCards() {
     const slides = picks
       .map(
         (room, index) =>
-          `<div class="home-top-carousel__slide" role="listitem">${card.renderAccommodationCard(room, { index, reveal: false })}</div>`
+          `<div class="home-top-carousel__slide" role="listitem">${card.renderAccommodationCard(room, { index, reveal: false, imageLoading: index < 3 ? 'eager' : 'lazy' })}</div>`
       )
       .join('');
     carousel.mountCarousel(mount, slides, 'home-top-carousel--stay');
     carousel.initPeriodicCarousel(mount);
-    requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
+    observeRevealTargets(mount);
   }).catch((err) => {
     console.error('Home stay carousel failed to load', err);
   });
@@ -364,7 +380,9 @@ export function initHome() {
   initHeaderScrollState();
   mountHeroStaySearch(document.querySelector('[data-hero-stay-search]'));
   initHomeStayCards();
-  import('./home-top-picks.js').then((m) => {
+  const homePicksModule = import('./home-top-picks.js');
+  homePicksModule.then((m) => {
+    m.warmupHomeCarouselImages();
     m.initHomeTopPicks();
     observeRevealTargets(document.querySelector('.home-top-picks'));
     observeRevealTargets(document.querySelector('[data-home-top-destinations]'));
@@ -372,9 +390,11 @@ export function initHome() {
   });
   initHeroSlides();
   initHeroEntrance();
-  initOutdoorsAutoslide(reducedMotion);
+  runWhenVisible(document.querySelector('.home-outdoors'), () => initOutdoorsAutoslide(reducedMotion));
   initExperienceSafariRotators(reducedMotion);
-  initFoundationCollage(reducedMotion);
+  runWhenVisible(document.querySelector('[data-foundation-collage]'), () =>
+    initFoundationCollage(reducedMotion),
+  );
   observeRevealTargets(document.querySelector('.site-footer'));
   observeRevealTargets(document.querySelector('[data-home-moments]'));
   observeRevealTargets(document.querySelector('.visit-cta'));
@@ -391,6 +411,7 @@ export function initHome() {
   let active = 0;
   let ticking = false;
   let enhanced = false;
+  let cachedStageTop = 0;
 
   function setScene(index) {
     active = Math.max(0, Math.min(scenes.length - 1, index));
@@ -412,7 +433,7 @@ export function initHome() {
     if (!enhanced) return;
     const top = root.getBoundingClientRect().top;
     const stage = root.querySelector('.home-story__stage');
-    const header = parseFloat(getComputedStyle(stage).top) || 0;
+    const header = cachedStageTop;
     const travel = root.offsetHeight - stage.offsetHeight;
     const progress = Math.max(0, Math.min(0.9999, (header - top) / Math.max(travel, 1)));
     setScene(Math.floor(progress * scenes.length));
@@ -422,6 +443,8 @@ export function initHome() {
   function configure() {
     enhanced = !motion.matches;
     root.classList.toggle('is-enhanced', enhanced);
+    const stage = root.querySelector('.home-story__stage');
+    cachedStageTop = stage ? parseFloat(getComputedStyle(stage).top) || 0 : 0;
     setScene(active);
     syncScroll();
   }
@@ -434,7 +457,7 @@ export function initHome() {
       return;
     }
     const stage = root.querySelector('.home-story__stage');
-    const header = parseFloat(getComputedStyle(stage).top) || 0;
+    const header = cachedStageTop;
     const travel = root.offsetHeight - stage.offsetHeight;
     const y = window.scrollY + root.getBoundingClientRect().top - header + travel * ((target + 0.12) / scenes.length);
     window.scrollTo({ top: y, behavior: 'smooth' });

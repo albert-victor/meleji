@@ -9,7 +9,7 @@ import {
   renderDestinationMediaTags,
   renderDestinationPhotoHint,
 } from './card-premium-shared.js';
-import { CARD_PHOTO_SHADE } from './shared.js';
+import { CARD_HERO_SIZES, CARD_PHOTO_SHADE, cardHeroImageAttrs } from './shared.js';
 
 const DEST_WAVE = `
   <div class="csp-card__wave csp-card__wave--dest" aria-hidden="true">
@@ -32,6 +32,7 @@ export function renderDestinationCard(item, options = {}) {
     ctaVariant === 'alt'
       ? 'csp-btn csp-btn--ghost csp-btn--card csp-btn--dest-alt'
       : 'csp-btn csp-btn--primary csp-btn--card';
+  const heroLoad = cardHeroImageAttrs(options);
 
   return `
     <article class="csp-card csp-card--destination csp-card--destination-rich m-card m-card--destination m-card--static${compact}${extra}" ${scrollRevealAttrs(options)}>
@@ -40,8 +41,10 @@ export function renderDestinationCard(item, options = {}) {
           class="csp-card__hero"
           src="${escapeHtml(item.imageSrc)}"
           alt="${escapeHtml(item.imageAlt)}"
-          loading="lazy"
+          loading="${heroLoad.loading}"
+          ${heroLoad.fetchpriority ? `fetchpriority="${heroLoad.fetchpriority}"` : ''}
           decoding="async"
+          sizes="${CARD_HERO_SIZES}"
           width="640"
           height="400"
         />

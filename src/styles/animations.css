@@ -58,6 +58,14 @@
   animation-delay: calc(var(--reveal-delay, 0) * var(--reveal-stagger-step));
 }
 
+@media (max-width: 899px) {
+  :root {
+    --reveal-duration: 620ms;
+    --reveal-stagger-step: 65ms;
+    --reveal-translate-y: 0.4rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   [data-reveal]:not(.is-visible),
   [data-reveal].is-visible,

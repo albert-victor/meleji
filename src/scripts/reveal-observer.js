@@ -88,20 +88,16 @@ export function initScrollRevealObserver() {
     revealObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
           const el = entry.target;
-          if (entry.isIntersecting && entry.intersectionRatio >= 0.06) {
-            scheduleReveal(el);
-            return;
-          }
-          if (!entry.isIntersecting || entry.intersectionRatio < 0.02) {
-            markHidden(el);
-          }
+          revealObserver.unobserve(el);
+          scheduleReveal(el);
         });
       },
       {
         root: null,
-        rootMargin: '6% 0px -4% 0px',
-        threshold: [0, 0.02, 0.06, 0.12, 0.2, 0.35],
+        rootMargin: '0px 0px -5% 0px',
+        threshold: 0.08,
       },
     );
   }

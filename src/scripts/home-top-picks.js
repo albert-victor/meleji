@@ -4,7 +4,7 @@ import { renderDestinationCard } from '../components/cards/destination-card.js';
 import { renderSafariPackageCard } from '../components/cards/package-card.js';
 import { bindVisibleInterval } from './visibility-interval.js';
 
-const CAROUSEL_INTERVAL_MS = 5000;
+const CAROUSEL_INTERVAL_MS = 6500;
 const SCROLL_BREAKPOINT_PX = 900;
 const HOME_PACKAGE_COUNT = 10;
 
@@ -32,6 +32,26 @@ const PRIORITY_PACKAGE_SLUGS = [
 
 function pickBySlugs(list, slugs) {
   return slugs.map((slug) => list.find((item) => item.slug === slug)).filter(Boolean);
+}
+
+export function warmupHomeCarouselImages() {
+  const destinations = pickBySlugs(liveDestinations, TOP_DESTINATION_SLUGS).slice(0, 4);
+  const packages = pickHomePackages().slice(0, 3);
+  const urls = [...destinations, ...packages].map((item) => item?.imageSrc).filter(Boolean);
+
+  urls.forEach((href, i) => {
+    if (i === 0) {
+      const link = document.createElement('link');
+      link.rel = 'preload';
+      link.as = 'image';
+      link.href = href;
+      document.head.append(link);
+      return;
+    }
+    const img = new Image();
+    img.decoding = 'async';
+    img.src = href;
+  });
 }
 
 function pickHomePackages() {

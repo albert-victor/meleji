@@ -1,7 +1,7 @@
 import { ARUSHA_URBAN_PHOTO_SLUGS } from '../../data/arusha-city-market-images.js';
 import { escapeHtml } from '../../utils/html.js';
 import { scrollRevealAttrs } from '../../utils/reveal-attrs.js';
-import { CARD_PHOTO_SHADE } from './shared.js';
+import { CARD_HERO_SIZES, CARD_PHOTO_SHADE, cardHeroImageAttrs } from './shared.js';
 import {
   formatPackageDurationBadge,
   packageCardCtaLabel,
@@ -42,6 +42,7 @@ export function renderSafariPackageCard(item, options = {}) {
   const activityBlock = activityLine
     ? `<p class="csp-card__activity-hint"><span class="csp-card__activity-dot" aria-hidden="true"></span>${escapeHtml(activityLine)}</p>`
     : '';
+  const heroLoad = cardHeroImageAttrs(options);
 
   return `
     <article class="csp-card csp-card--package m-card m-card--package m-card--static${softPhoto}${extra}" id="package-${escapeHtml(item.slug)}" ${scrollRevealAttrs(options)}>
@@ -50,8 +51,10 @@ export function renderSafariPackageCard(item, options = {}) {
           class="csp-card__hero"
           src="${escapeHtml(item.imageSrc)}"
           alt="${escapeHtml(item.imageAlt)}"
-          loading="lazy"
+          loading="${heroLoad.loading}"
+          ${heroLoad.fetchpriority ? `fetchpriority="${heroLoad.fetchpriority}"` : ''}
           decoding="async"
+          sizes="${CARD_HERO_SIZES}"
           width="640"
           height="400"
         />

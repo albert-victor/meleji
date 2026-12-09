@@ -2,7 +2,7 @@ import { escapeHtml } from '../../utils/html.js';
 import { buildBookingHref } from '../../utils/booking-routes.js';
 import { scrollRevealAttrs } from '../../utils/reveal-attrs.js';
 import { renderButton } from '../button.js';
-import { CARD_PHOTO_SHADE } from './shared.js';
+import { CARD_HERO_SIZES, CARD_PHOTO_SHADE, cardHeroImageAttrs } from './shared.js';
 
 /** Only these layouts have dedicated accommodation detail pages. */
 const ACCOMMODATION_DETAIL_SLUGS = new Set(['shared-rooms', 'deluxe-rooms']);
@@ -71,6 +71,7 @@ export function renderAccommodationCard(item, options = {}) {
   const actionsClass = showRoomDetails
     ? 'stay-card__actions m-card__actions m-card__actions--compact'
     : 'stay-card__actions stay-card__actions--book-only m-card__actions m-card__actions--compact';
+  const heroLoad = cardHeroImageAttrs(options);
 
   return `
     <article class="stay-card stay-card--luxury m-card m-card--accommodation${extra}" ${scrollRevealAttrs(options)}>
@@ -81,8 +82,10 @@ export function renderAccommodationCard(item, options = {}) {
           alt="${escapeHtml(heroAlt)}"
           width="800"
           height="500"
-          loading="lazy"
+          loading="${heroLoad.loading}"
+          ${heroLoad.fetchpriority ? `fetchpriority="${heroLoad.fetchpriority}"` : ''}
           decoding="async"
+          sizes="${CARD_HERO_SIZES}"
         />
         ${CARD_PHOTO_SHADE}
         <span class="stay-card__price-badge" aria-label="From ${priceAmount} US dollars ${item.priceUnit ?? 'per night'}">

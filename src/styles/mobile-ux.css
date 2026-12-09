@@ -10,6 +10,25 @@
 }
 
 @media (max-width: 899px) {
+  /* Hero Ken Burns is costly on mobile GPUs */
+  .home-hero__photo,
+  .home-hero--split .home-hero__photo.is-active,
+  .home-hero--collage.home-hero--split .home-hero__photo.is-active {
+    animation: none !important;
+    will-change: auto;
+    transform: none;
+  }
+
+  .page--home .home-top-picks,
+  .page--home .home-experiences,
+  .page--home .home-rooms,
+  .page--home .home-outdoors,
+  .page--home .home-community,
+  .page--home .home-faq {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 28rem;
+  }
+
   .page-split__aside {
     position: static;
     top: auto;

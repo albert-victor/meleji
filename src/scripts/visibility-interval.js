@@ -21,7 +21,10 @@ export function bindVisibleInterval(root, callback, ms) {
   const start = () => {
     if (reduced.matches || document.hidden) return;
     stop();
-    timerId = window.setInterval(callback, ms);
+    timerId = window.setInterval(() => {
+      if (document.hidden) return;
+      callback();
+    }, ms);
   };
 
   const onVisibility = () => {

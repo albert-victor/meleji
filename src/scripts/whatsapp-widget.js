@@ -171,9 +171,18 @@ export function initWhatsAppWidget() {
         }
       });
 
+      let layoutTicking = false;
       const onLayout = () => refreshWidgetVisibility(root);
-      window.addEventListener('scroll', onLayout, { passive: true });
-      window.addEventListener('resize', onLayout, { passive: true });
+      const onLayoutThrottled = () => {
+        if (layoutTicking) return;
+        layoutTicking = true;
+        requestAnimationFrame(() => {
+          layoutTicking = false;
+          onLayout();
+        });
+      };
+      window.addEventListener('scroll', onLayoutThrottled, { passive: true });
+      window.addEventListener('resize', onLayoutThrottled, { passive: true });
 
       const observer = new MutationObserver(onLayout);
       observer.observe(document.body, { attributes: true, attributeFilter: ['class'] });
