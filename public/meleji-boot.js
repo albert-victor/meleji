@@ -1,8 +1,7 @@
 (function () {
   if ('scrollRestoration' in history) {
-    history.scrollRestoration = 'manual';
+    history.scrollRestoration = 'auto';
   }
-  window.scrollTo(0, 0);
 
   var ENTRY_LOGO = '/brand/meleji-entry-logo.png';
 
@@ -13,6 +12,10 @@
   var isBackForward = navEntry && navEntry.type === 'back_forward';
   var reducedMotion =
     window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!isBackForward && !window.location.hash && (navIntent || isNavigate)) {
+    window.scrollTo(0, 0);
+  }
 
   if (!reducedMotion && !isBackForward && (navIntent || isReload || isNavigate)) {
     document.documentElement.classList.add('meleji-entry-pending');
@@ -124,5 +127,41 @@
       },
       { once: true },
     );
+  }
+
+  /* Safety: only after DOM + delay, avoids unlocking before main module can run. */
+  function scheduleBootSafetyFallback() {
+    window.setTimeout(function () {
+      if (window.__melejiBootReleased || window.__melejiMainBooted) return;
+      if (!document.documentElement.classList.contains('meleji-entry-pending')) return;
+
+      var retryKey = 'meleji:boot-retry';
+      if (!sessionStorage.getItem(retryKey)) {
+        sessionStorage.setItem(retryKey, '1');
+        location.reload();
+        return;
+      }
+      sessionStorage.removeItem(retryKey);
+
+      var el = document.getElementById('site-entry');
+      if (el) {
+        el.classList.remove('is-active', 'is-leaving', 'is-logo-ready');
+        el.hidden = true;
+        el.setAttribute('aria-hidden', 'true');
+      }
+      document.documentElement.classList.remove(
+        'meleji-entry-pending',
+        'meleji-entry-active',
+        'meleji-inner-pending',
+      );
+      if (document.body) document.body.classList.remove('is-site-entry');
+      window.__melejiBootReleased = true;
+    }, 15000);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', scheduleBootSafetyFallback, { once: true });
+  } else {
+    scheduleBootSafetyFallback();
   }
 })();

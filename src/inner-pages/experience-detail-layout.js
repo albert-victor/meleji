@@ -12,40 +12,45 @@ import {
   FOOD_PRICING_NOTES,
   NATURE_DETAIL,
 } from '../data/experience-detail-content.js';
-import expCoffee from '../assets/images/optimized/expCoffee-1600.webp';
-import intro from '../assets/images/optimized/intro-1600.webp';
-import fieldImg from '../assets/images/accommodation/I_the_field.jpg';
+import { COFFEE_PAGE_GALLERY, COFFEE_TOUR_HERO } from '../data/coffee-tour-images.js';
+import {
+  MAASAI_CULTURE_GALLERY,
+  MAASAI_CULTURE_GALLERY_LEAD,
+  MAASAI_CULTURE_HIGHLIGHTS,
+  MAASAI_CULTURE_HERO_PHOTO,
+  MAASAI_CULTURE_IMAGE_POSITION,
+  MAASAI_CULTURE_INTRO,
+  MAASAI_CULTURE_SAFARI_NOTE,
+  MAASAI_CULTURE_SPLIT_IMAGE_POSITION,
+} from '../data/maasai-cultural-content.js';
+import { MAASAI_TOUR_PHOTOS } from '../data/maasai-tour-images.js';
 import { renderExperiencePricingList } from '../components/experience-pricing.js';
 import { escapeHtml } from '../utils/html.js';
-import { renderAmenityList } from './shared.js';
+import { renderAmenityList, renderGallery } from './shared.js';
 
 function renderCoffeeJourney() {
   return `
-    <section class="inner-section container" aria-labelledby="coffee-journey">
-      <div class="detail-section__head" data-reveal>
-        <p class="editorial-split__eyebrow">With Mgei</p>
-        <h2 class="detail-section__title" id="coffee-journey">From plant to cup</h2>
-        <p class="detail-section__lead text-muted">Seven relaxed stages at the homestay – timing flexes with season and batch size.</p>
+    <section class="inner-section container inner-section--coffee-journey" aria-labelledby="coffee-journey">
+      <div class="detail-section__head detail-section__head--stack" data-reveal>
+        <p class="editorial-split__eyebrow">Guided tour</p>
+        <h2 class="detail-section__title detail-section__title--sm" id="coffee-journey">From plant to cup</h2>
+        <p class="detail-section__lead text-muted text-small">Seven prepared rooms on one route. You are the guest. Your Meleji guide leads each stage.</p>
       </div>
-      <div class="experience-journey">
+      <ol class="experience-journey experience-journey--coffee" data-reveal>
         ${COFFEE_JOURNEY_STEPS.map(
           (step) => `
-          <article class="experience-journey__step" data-reveal>
-            <p class="experience-journey__num">${String(step.step).padStart(2, '0')}</p>
-            <div class="experience-journey__copy">
-              <h3>${escapeHtml(step.title)}</h3>
-              <p class="text-muted">${escapeHtml(step.body)}</p>
+          <li class="coffee-journey__step">
+            <div class="coffee-journey__meta">
+              <span class="coffee-journey__index">${String(step.step).padStart(2, '0')}</span>
+              <span class="coffee-journey__room">${escapeHtml(step.room)}</span>
             </div>
-            ${
-              step.image
-                ? `<figure class="experience-journey__media">
-                <img src="${step.image.src}" alt="${escapeHtml(step.image.alt)}" width="640" height="480" loading="lazy" decoding="async" />
-              </figure>`
-                : ''
-            }
-          </article>`,
+            <div class="coffee-journey__body">
+              <h3 class="coffee-journey__title">${escapeHtml(step.title)}</h3>
+              <p class="coffee-journey__text">${escapeHtml(step.body)}</p>
+            </div>
+          </li>`,
         ).join('')}
-      </div>
+      </ol>
     </section>`;
 }
 
@@ -116,21 +121,32 @@ function renderRelatedExperiences(slug) {
     </section>`;
 }
 
+function renderCoffeePhotoShowcase() {
+  return `
+    <section class="inner-section container coffee-experience-gallery" aria-labelledby="coffee-photos">
+      <h2 class="visually-hidden" id="coffee-photos">Coffee experience gallery</h2>
+      ${renderGallery(COFFEE_PAGE_GALLERY, {
+        featuredCount: 0,
+        galleryClass: 'gallery-grid--dense gallery-grid--people-top',
+      })}
+    </section>`;
+}
+
 /**
  * @param {import('../data/types.js').ExperienceItem} experience
  */
 export function renderCoffeeExperiencePage(experience) {
+  const heroGallery = COFFEE_TOUR_HERO.map((src, index) => ({
+    src,
+    alt: index === 0 ? 'Homestay coffee tour with Meleji guide' : 'Coffee stage along the guest route',
+  }));
   return `
     ${renderDetailEditorialHero({
       eyebrow: 'Homestay experience',
       title: experience.title,
       lead: experience.longDescription,
       images: collageImagesFromEntity({
-        gallery: [
-          { src: expCoffee, alt: 'Coffee served at Meleji Homestays' },
-          { src: intro, alt: 'Outdoor seating at the homestay' },
-          { src: fieldImg, alt: 'Homestay grounds in Arusha' },
-        ],
+        gallery: heroGallery,
         imageSrc: experience.imageSrc,
         imageAlt: experience.imageAlt,
       }),
@@ -139,11 +155,92 @@ export function renderCoffeeExperiencePage(experience) {
         { label: 'Book your stay', href: '/pages/booking/', variant: 'secondary', slide: false },
       ],
     })}
+    ${renderCoffeePhotoShowcase()}
     ${renderCoffeeJourney()}
     ${renderExperienceDetailsSplit(experience)}
     <section class="inner-section container">
       <p class="text-muted text-small">Materuni and other day-trip coffee tours are listed separately under safaris.</p>
     </section>
+    ${renderRelatedExperiences(experience.slug)}`;
+}
+
+export function renderCultureExperiencePage(experience) {
+  const detail = CULTURE_DETAIL;
+  const galleryItems = MAASAI_CULTURE_GALLERY;
+
+  return `
+    ${renderDetailEditorialHero({
+      eyebrow: 'Local life',
+      title: experience.title,
+      lead: experience.longDescription,
+      imageObjectPosition: MAASAI_CULTURE_IMAGE_POSITION,
+      images: collageImagesFromEntity({
+        gallery: galleryItems,
+        imageSrc: MAASAI_CULTURE_HERO_PHOTO.src,
+        imageAlt: MAASAI_CULTURE_HERO_PHOTO.alt,
+      }),
+      actions: [
+        { label: 'Plan a cultural day', href: buildContactHref({ intent: 'stay', experience: experience.slug }) },
+        { label: 'Browse safaris', href: MAASAI_CULTURE_SAFARI_NOTE.href, variant: 'secondary', slide: false },
+      ],
+      className: 'detail-page-hero detail-page-hero--culture',
+    })}
+    <section class="inner-section container inner-section--band" aria-labelledby="culture-intro">
+      <div class="detail-section__head detail-section__head--stack" data-reveal>
+        <p class="editorial-split__eyebrow">${escapeHtml(MAASAI_CULTURE_INTRO.eyebrow)}</p>
+        <h2 class="detail-section__title detail-section__title--sm" id="culture-intro">${escapeHtml(MAASAI_CULTURE_INTRO.title)}</h2>
+      </div>
+      <div class="foundation-story foundation-story--lead" data-reveal>
+        ${MAASAI_CULTURE_INTRO.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('')}
+      </div>
+    </section>
+    <section class="inner-section container" aria-labelledby="culture-highlights">
+      <div class="detail-section__head" data-reveal>
+        <h2 class="detail-section__title" id="culture-highlights">What guests often remember</h2>
+        <p class="detail-section__lead text-muted">Each visit is host-led. Your guide helps you take part respectfully.</p>
+      </div>
+      <div class="detail-highlight-grid detail-highlight-grid--culture">
+        ${MAASAI_CULTURE_HIGHLIGHTS.map(
+          (item, index) => `
+        <article class="detail-highlight" data-reveal style="--reveal-delay: ${index % 6}">
+          <h3>${escapeHtml(item.title)}</h3>
+          <p class="text-muted text-small">${escapeHtml(item.body)}</p>
+        </article>`,
+        ).join('')}
+      </div>
+    </section>
+    <section class="inner-section container" aria-labelledby="culture-photos">
+      <div class="detail-section__head" data-reveal>
+        <h2 class="detail-section__title" id="culture-photos">On the ground</h2>
+        <p class="detail-section__lead text-muted">${escapeHtml(MAASAI_CULTURE_GALLERY_LEAD)}</p>
+      </div>
+      ${renderGallery(galleryItems, { featuredCount: 2, compact: false })}
+    </section>
+    <section class="inner-section container">
+      ${renderEditorialSplit({
+        eyebrow: 'Safaris & culture',
+        title: MAASAI_CULTURE_SAFARI_NOTE.title,
+        body: MAASAI_CULTURE_SAFARI_NOTE.body,
+        image: MAASAI_TOUR_PHOTOS[3] ?? { src: experience.landscapeSrc, alt: experience.imageAlt },
+        imageObjectPosition: MAASAI_CULTURE_SPLIT_IMAGE_POSITION,
+        reverse: false,
+        className: 'editorial-split--culture-safari',
+        action: { label: MAASAI_CULTURE_SAFARI_NOTE.cta, href: MAASAI_CULTURE_SAFARI_NOTE.href },
+      })}
+    </section>
+    <section class="inner-section container detail-highlight-grid" aria-labelledby="culture-practical">
+      <h2 class="detail-section__title visually-hidden" id="culture-practical">Practical notes</h2>
+      ${detail.panels
+        .map(
+          (panel, index) => `
+        <article class="detail-highlight" data-reveal style="--reveal-delay: ${index}">
+          <h3>${escapeHtml(panel.title)}</h3>
+          <p class="text-muted">${escapeHtml(panel.body)}</p>
+        </article>`,
+        )
+        .join('')}
+    </section>
+    ${renderExperienceDetailsSplit({ ...experience, pricingTiers: detail.pricingTiers, inclusions: detail.details ?? experience.inclusions })}
     ${renderRelatedExperiences(experience.slug)}`;
 }
 
@@ -221,7 +318,7 @@ function renderPanelExperiencePage(experience, detail) {
 export function renderRichExperienceDetail(experience) {
   if (experience.slug === 'coffee') return renderCoffeeExperiencePage(experience);
   if (experience.slug === 'swahili-food') return renderFoodExperiencePage(experience);
-  if (experience.slug === 'culture') return renderPanelExperiencePage(experience, CULTURE_DETAIL);
+  if (experience.slug === 'culture') return renderCultureExperiencePage(experience);
   if (experience.slug === 'nature') return renderPanelExperiencePage(experience, NATURE_DETAIL);
   return '';
 }

@@ -1,0 +1,236 @@
+body.is-stay-picker-open {
+  overflow: hidden;
+}
+
+.stay-picker-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 220;
+  display: grid;
+  place-items: center;
+  padding: clamp(1rem, 4vw, 1.75rem);
+}
+
+.stay-picker-modal[hidden] {
+  display: none !important;
+}
+
+.stay-picker-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: rgb(26 26 26 / 0.45);
+  cursor: pointer;
+}
+
+.stay-picker-modal__panel {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 22.5rem);
+  max-height: min(92vh, 32rem);
+  overflow: auto;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-md);
+}
+
+.stay-picker-modal__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-4) var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.stay-picker-modal__title {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--color-brand-brown);
+}
+
+.stay-picker-modal__close {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: none;
+  border-radius: 50%;
+  background: var(--color-ivory);
+  color: var(--color-brand-brown-muted);
+  cursor: pointer;
+}
+
+.stay-picker-modal__close:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.stay-picker-modal__body {
+  padding: var(--space-4);
+}
+
+.stay-picker-modal__foot {
+  padding: 0 var(--space-4) var(--space-4);
+}
+
+.stay-picker-modal__done.btn {
+  --btn-height: 2.75rem;
+  width: 100%;
+  min-height: 2.75rem;
+  color: #fff;
+  border-color: var(--color-brand-green-deep);
+  background: linear-gradient(
+    128deg,
+    var(--color-brand-green-deep) 0%,
+    var(--color-brand-green) 100%
+  );
+}
+
+.stay-picker-calendar__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-3);
+}
+
+.stay-picker-calendar__month {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-brand-brown);
+}
+
+.stay-picker-calendar__shift {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-ivory);
+  color: var(--color-brand-brown);
+  cursor: pointer;
+}
+
+.stay-picker-calendar__shift:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.stay-picker-calendar__weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.15rem;
+  margin: 0 0 var(--space-2);
+  padding: 0;
+  list-style: none;
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+.stay-picker-calendar__grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.2rem;
+}
+
+.stay-picker-calendar__pad {
+  aspect-ratio: 1;
+}
+
+.stay-picker-calendar__day {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 50%;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  background: transparent;
+  color: var(--color-brand-brown);
+  cursor: pointer;
+}
+
+.stay-picker-calendar__day.is-today:not(.is-selected) {
+  box-shadow: inset 0 0 0 1px var(--color-brand-green);
+}
+
+.stay-picker-calendar__day.is-selected {
+  background: var(--color-brand-green-deep);
+  color: #fff;
+}
+
+.stay-picker-calendar__day.is-disabled,
+.stay-picker-calendar__day:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+@media (hover: hover) {
+  .stay-picker-calendar__day:not(:disabled):not(.is-selected):hover {
+    background: var(--color-neutral-100);
+  }
+}
+
+.stay-picker-guests {
+  text-align: center;
+}
+
+.stay-picker-guests__label {
+  margin: 0 0 var(--space-4);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-brand-brown);
+}
+
+.stay-picker-guests__stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-5);
+  margin-bottom: var(--space-3);
+}
+
+.stay-picker-guests__btn {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-ivory);
+  color: var(--color-brand-brown);
+  cursor: pointer;
+}
+
+.stay-picker-guests__btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.stay-picker-guests__count {
+  min-width: 2.5rem;
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--color-brand-brown);
+}
+
+.stay-picker-guests__hint {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stay-picker-modal__panel {
+    animation: none;
+  }
+}

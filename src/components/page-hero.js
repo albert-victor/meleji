@@ -26,6 +26,7 @@ function clampHeroLead(text) {
  *   lead?: string,
  *   imageSrc?: string,
  *   imageAlt?: string,
+ *   imageObjectPosition?: string,
  *   actions?: { label: string, href: string, variant?: string, slide?: boolean }[],
  *   className?: string,
  *   scrollCue?: boolean,
@@ -35,6 +36,9 @@ export function renderPageHero(props) {
   const preset = props.imageKey ? INNER_PAGE_HERO_IMAGES[props.imageKey] : undefined;
   const imageSrc = props.imageSrc ?? preset?.src;
   const imageAlt = props.imageAlt ?? preset?.alt ?? '';
+  const imagePositionAttr = props.imageObjectPosition
+    ? ` style="object-position: ${escapeHtml(props.imageObjectPosition)}"`
+    : '';
 
   let variant = props.variant;
   if (!variant) {
@@ -70,7 +74,7 @@ export function renderPageHero(props) {
   const media = imageSrc
     ? `
       <div class="page-hero__media" data-reveal>
-        <img src="${imageSrc}" alt="${escapeHtml(imageAlt)}" width="1920" height="1080" decoding="async" fetchpriority="high" />
+        <img src="${imageSrc}" alt="${escapeHtml(imageAlt)}" width="1920" height="1080" decoding="async" fetchpriority="high"${imagePositionAttr} />
       </div>`
     : '';
 

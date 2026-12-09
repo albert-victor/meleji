@@ -1,0 +1,223 @@
+/* Car rental – compact fleet cards and intro band */
+.inner-page--car-rental {
+  --rental-card-media-ratio: 16 / 10;
+}
+
+.car-rental-intro__copy {
+  max-width: 42rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.car-rental-intro__title {
+  margin: 0 0 var(--space-4);
+  font-family: var(--font-heading);
+  font-size: clamp(1.35rem, 2.2vw, 1.65rem);
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--color-text);
+}
+
+.car-rental-intro__lead {
+  margin: 0 0 var(--space-4);
+  font-size: clamp(1rem, 1.15vw, 1.08rem);
+  line-height: 1.65;
+  color: var(--color-text-muted);
+}
+
+.car-rental-intro__lead strong {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.car-rental-intro__follow {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+.car-rental-intro__follow .text-link {
+  white-space: nowrap;
+}
+
+.car-rental-intro__driver-link {
+  font-weight: 600;
+}
+
+.car-rental-section__head {
+  margin-bottom: var(--space-6);
+}
+
+.card-grid--rental {
+  --card-grid-gap: clamp(0.85rem, 2vw, 1.15rem);
+}
+
+.m-card--rental {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 1px solid color-mix(in srgb, var(--color-brand-brown) 12%, transparent);
+  box-shadow: 0 12px 28px rgb(80 44 18 / 0.06);
+}
+
+.m-card__media--rental {
+  position: relative;
+  aspect-ratio: var(--rental-card-media-ratio);
+  overflow: hidden;
+}
+
+.m-card__media--rental img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.m-card__pill--on-photo {
+  position: absolute;
+  left: var(--space-3);
+  bottom: var(--space-3);
+  z-index: 2;
+  background: rgb(250 246 240 / 0.92);
+  backdrop-filter: blur(6px);
+}
+
+.m-card__body--rental {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  gap: var(--space-3);
+  padding: var(--space-4);
+}
+
+.m-card__rental-meta {
+  margin: 0;
+  font-family: var(--font-label);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-brand-brown-muted);
+}
+
+.m-card__bullets--rental {
+  font-size: 0.78rem;
+}
+
+.m-card__rental-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: auto;
+  padding-top: var(--space-2);
+  border-top: 1px solid color-mix(in srgb, var(--color-brand-brown) 10%, transparent);
+}
+
+.m-card__rental-price {
+  margin: 0;
+  font-family: var(--font-heading);
+  line-height: 1;
+}
+
+.m-card__rental-price-value {
+  font-size: clamp(1.35rem, 2vw, 1.55rem);
+  font-weight: 500;
+  color: var(--color-brand-brown);
+}
+
+.m-card__rental-price--por {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.m-card__rental-price-on-request {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--color-text-muted);
+  text-transform: lowercase;
+}
+
+.car-rental-custom-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  margin-top: clamp(var(--space-8), 5vw, var(--space-10));
+  padding: clamp(var(--space-5), 3vw, var(--space-6));
+  border-radius: var(--radius-lg);
+  border: 1px solid color-mix(in srgb, var(--color-brand-brown) 14%, transparent);
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--color-brand-yellow) 12%, var(--color-surface)),
+    var(--color-surface)
+  );
+}
+
+.car-rental-custom-cta__title {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-heading);
+  font-size: clamp(1.25rem, 2vw, 1.45rem);
+  font-weight: 500;
+}
+
+.car-rental-custom-cta__text {
+  margin: 0;
+  max-width: 42ch;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--color-text-muted);
+}
+
+.car-rental-custom-cta__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.car-rental-custom-cta__link {
+  font-size: 0.88rem;
+}
+
+.m-card__rental-price-unit {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+}
+
+.m-card--rental .m-card__title {
+  font-size: clamp(1.02rem, 1.35vw, 1.12rem);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.car-rental-gallery .section-head {
+  margin-bottom: var(--space-6);
+}
+
+@media (max-width: 599px) {
+  .m-card__rental-foot {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .m-card__rental-foot .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (min-width: 900px) {
+  .card-grid--rental.card-grid--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

@@ -6,20 +6,40 @@ import { mountSiteChrome } from '../components/site-chrome.js';
 import { renderFooter } from '../components/footer.js';
 import { initNavigation } from './navigation.js';
 import { dismissSiteEntryAfterBoot, initSiteEntryNav, showSiteEntryIfNeeded } from './site-entry.js';
+import {
+  observeRevealTargets,
+  refreshRevealsAfterSiteEntry,
+  flushVisibleReveals,
+} from './reveal-observer.js';
 
 initSiteEntryNav();
 
-if (document.readyState !== 'loading') {
-  showSiteEntryIfNeeded();
-} else {
-  document.addEventListener('DOMContentLoaded', () => showSiteEntryIfNeeded(), { once: true });
+function runWhenDomReady(fn) {
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', fn, { once: true });
+  } else {
+    fn();
+  }
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-  window.scrollTo(0, 0);
-  showSiteEntryIfNeeded();
+runWhenDomReady(() => {
+  window.__melejiMainBooted = true;
+  try {
+    sessionStorage.removeItem('meleji:boot-retry');
+  } catch {
+    /* ignore */
+  }
+  let bootPromise = Promise.resolve();
+  const navEntry = performance.getEntriesByType?.('navigation')?.[0];
+  const isBackForward = navEntry?.type === 'back_forward';
 
-  const skip = document.querySelector('.skip-link');
+  try {
+    if (!isBackForward && !window.location.hash) {
+      window.scrollTo(0, 0);
+    }
+    showSiteEntryIfNeeded();
+
+    const skip = document.querySelector('.skip-link');
   if (skip && document.activeElement === skip && !skip.matches(':focus-visible')) {
     skip.blur();
   }
@@ -34,6 +54,13 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   initNavigation();
+
+  if (
+    document.body.dataset.chrome !== 'off' &&
+    !document.body.classList.contains('page--loading-preview')
+  ) {
+    import('./whatsapp-widget.js').then((module) => module.initWhatsAppWidget());
+  }
 
   const compactPreview = document.querySelector('[data-footer-compact-preview]');
   if (compactPreview) {
@@ -82,21 +109,49 @@ document.addEventListener('DOMContentLoaded', () => {
     );
   }
 
-  const bootPromise = Promise.all(bootTasks);
+    bootPromise = Promise.all(bootTasks).catch((err) => {
+      console.error('[main] Page boot failed', err);
+    });
+  } catch (err) {
+    console.error('[main] Boot setup failed', err);
+  }
 
-  dismissSiteEntryAfterBoot(bootPromise).then(() => {
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        document.body.classList.add('is-page-ready');
+  dismissSiteEntryAfterBoot(bootPromise)
+    .catch((err) => {
+      console.error('[main] Site entry dismiss failed', err);
+    })
+    .then(() => {
+      const heroRoot = document.querySelector('[data-hero-root]');
+      if (heroRoot) {
+        heroRoot.classList.add('is-hero-ready');
+      }
+
+      document.body.classList.add('is-page-ready');
+
+      if (isBackForward) {
+        try {
+          const scrollKey = `meleji:scroll:${window.location.pathname}${window.location.search}`;
+          const saved = Number(sessionStorage.getItem(scrollKey));
+          if (saved > 0 && window.scrollY < 10) {
+            window.scrollTo(0, saved);
+          }
+        } catch {
+          /* ignore */
+        }
+      } else if (!window.location.hash && window.scrollY === 0) {
         window.scrollTo(0, 0);
-        import('./reveal-observer.js').then(({ observeRevealTargets, refreshRevealsAfterSiteEntry, flushVisibleReveals }) => {
-          const inner = document.querySelector('[data-inner-mount]') || document;
-          observeRevealTargets(document);
-          observeRevealTargets(inner);
-          refreshRevealsAfterSiteEntry(document);
-          flushVisibleReveals(inner);
-        });
+      }
+
+      const inner = document.querySelector('[data-inner-mount]') || document;
+      observeRevealTargets(document);
+      observeRevealTargets(inner);
+      refreshRevealsAfterSiteEntry(document);
+      flushVisibleReveals(document);
+      flushVisibleReveals(inner);
+
+      requestAnimationFrame(() => {
+        refreshRevealsAfterSiteEntry(document);
+        flushVisibleReveals(document);
       });
     });
-  });
 });

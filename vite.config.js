@@ -49,8 +49,7 @@ const MELEJI_ENTRY_SHELL = `<div id="site-entry" class="site-entry" hidden aria-
 const MELEJI_ENTRY_CRITICAL = `
 html.meleji-entry-pending{min-height:100%;background:#faf6f0}
 html.meleji-entry-pending,html.meleji-entry-pending body{overflow:hidden;background:#faf6f0}
-html.meleji-entry-pending body>:not(#site-entry):not(script):not(#meleji-entry-arm){visibility:hidden!important}
-html.meleji-entry-pending #site-entry.site-entry.is-active{display:flex!important;position:fixed;inset:0;z-index:600;align-items:center;justify-content:center;opacity:1!important;visibility:visible!important;background:#faf6f0}
+html.meleji-entry-pending #site-entry.site-entry.is-active{display:flex!important;position:fixed;inset:0;z-index:600;align-items:center;justify-content:center;opacity:1!important;visibility:visible!important;background:#faf6f0;pointer-events:auto}
 html.meleji-entry-pending .site-entry__stack{display:flex;flex-direction:column;align-items:center;gap:1.1rem}
 html.meleji-entry-pending .site-entry__logo-wrap{display:flex;align-items:center;justify-content:center;overflow:visible;min-width:calc(clamp(4.5rem,24vw,7.25rem) * 1.12);min-height:calc(clamp(4.5rem,24vw,7.25rem) * 1.12)}
 html.meleji-entry-pending .site-entry__logo{width:clamp(4.5rem,24vw,7.25rem);height:auto;max-width:min(92vw,7.25rem);object-fit:contain;opacity:0;visibility:hidden}
@@ -78,6 +77,14 @@ function injectSiteBoot() {
       }
       if (!out.includes('id="site-entry"')) {
         out = out.replace(/<body([^>]*)>/i, `<body$1>\n${MELEJI_ENTRY_SHELL}\n`);
+      }
+      const mainModuleTag = '<script type="module" src="/src/scripts/main.js"></script>';
+      out = out.replace(/\s*<script type="module" src="\/src\/scripts\/main\.js"><\/script>/gi, '');
+      if (!out.includes('src/scripts/main.js')) {
+        out = out.replace(
+          /(<link rel="stylesheet" href="\/src\/styles\/main\.css"[^>]*>)/i,
+          `$1\n  ${mainModuleTag}`,
+        );
       }
       return out;
     },

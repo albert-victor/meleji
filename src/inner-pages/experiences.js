@@ -1,8 +1,9 @@
 import { renderBreadcrumb } from '../components/breadcrumb.js';
 import { renderCtaBand } from '../components/cta-band.js';
 import { renderDetailEditorialHero, collageImagesFromEntity } from '../components/detail-hero.js';
-import { renderExperienceCard, renderCardGrid } from '../components/cards/index.js';
+import { renderExperienceCard, renderSafariActivityCard, renderCardGrid } from '../components/cards/index.js';
 import { publishedExperiences } from '../data/published/experiences.js';
+import { getSafariActivityBySlug } from '../data/published/lookup.js';
 import { getExperienceBySlug } from '../data/published/lookup.js';
 import expHero from '../assets/images/moments/in_the_Field.jpg';
 import { mountInner } from './shared.js';
@@ -36,6 +37,17 @@ export function renderExperiencesOverview() {
           ariaLabel: 'Experiences',
         })}
       </section>
+      <section class="inner-section container" aria-labelledby="cultural-day-trips-title">
+        <div class="section-head">
+          <h2 id="cultural-day-trips-title">Cultural day trips</h2>
+          <p class="section-head__desc">Safari departures from Arusha with the same team – separate from homestay-only bookings.</p>
+        </div>
+        ${renderCardGrid(
+          ['hadzabe-tours'].map((slug) => getSafariActivityBySlug(slug)).filter(Boolean),
+          renderSafariActivityCard,
+          { columns: 2, ariaLabel: 'Cultural day trips' },
+        )}
+      </section>
       ${renderCtaBand({
         title: 'Add experiences to a stay',
         text: 'Mention meals and activities when you send a booking enquiry.',
@@ -51,8 +63,11 @@ export function renderExperienceDetail(slug) {
     return;
   }
 
+  const pageClass =
+    slug === 'culture' ? 'inner-page inner-page--culture' : slug === 'coffee' ? 'inner-page inner-page--coffee' : 'inner-page';
+
   mountInner(`
-    <div class="inner-page">
+    <div class="${pageClass}">
       ${renderBreadcrumb([
         { label: 'Home', href: '/' },
         { label: 'Experiences', href: '/pages/experiences/' },

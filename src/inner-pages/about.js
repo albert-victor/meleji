@@ -53,7 +53,7 @@ const STORY_CHAPTERS = [
     title: 'Coffee, food,',
     titleEm: 'local rhythm',
     paragraphs: [
-      'At the house you can share Swahili dishes, follow coffee from cup to bean with Mgei, or book Arusha city and market walks with a host.',
+      'At the house you can share Swahili dishes, join the guided homestay coffee tour, or book Arusha city and market walks with a host.',
       'These are small-group, host-led activities – not bus tours. Menus and timing are confirmed when you enquire.',
     ],
     bullets: ['Swahili food at the homestay', 'Coffee journey on site', 'City tours and market mornings'],

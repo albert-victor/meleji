@@ -90,24 +90,18 @@
   object-position: center center;
 }
 
-/* Cinematic inner heroes – balanced overlay: photo visible, copy readable (not homepage/foundation landing) */
+/* Cinematic inner heroes – photo-first; bottom scrim only (copy block adds local contrast) */
 .page-hero--landscape .page-hero__shade,
 .page-hero--cinematic .page-hero__shade {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background:
-    linear-gradient(105deg, rgb(18 14 11 / 0.68) 0%, rgb(42 32 26 / 0.42) 36%, rgb(22 18 14 / 0.14) 58%, transparent 84%),
-    linear-gradient(180deg, rgb(0 0 0 / 0.36) 0%, transparent 46%, rgb(18 14 11 / 0.78) 100%),
-    linear-gradient(118deg, rgb(58 72 48 / 0.2) 0%, transparent 54%),
-    linear-gradient(208deg, rgb(140 72 38 / 0.16) 0%, transparent 48%);
+  background: var(--landing-hero-shade);
 }
 
 /* Foundation sub-routes that use page-hero – match main foundation landing legibility */
 body[data-page^='foundation'] .page-hero__shade {
-  background:
-    linear-gradient(100deg, rgb(22 16 12 / 0.72) 0%, rgb(40 30 24 / 0.38) 42%, rgb(22 16 12 / 0.08) 68%),
-    linear-gradient(180deg, rgb(0 0 0 / 0.18) 0%, transparent 40%, rgb(22 16 12 / 0.5) 100%);
+  background: var(--landing-hero-shade);
 }
 
 .page-hero--landscape .page-hero__content,
@@ -133,13 +127,7 @@ body[data-page^='foundation'] .page-hero__shade {
   max-width: min(52rem, 92vw);
   height: calc(100% + clamp(0.75rem, 2vh, 1.25rem));
   border-radius: 0;
-  background: radial-gradient(
-    ellipse 118% 98% at 0% 100%,
-    rgb(8 6 5 / 0.74) 0%,
-    rgb(14 11 9 / 0.46) 46%,
-    rgb(18 14 11 / 0.18) 68%,
-    transparent 80%
-  );
+  background: var(--landing-hero-copy-scrim);
   pointer-events: none;
 }
 
@@ -457,6 +445,48 @@ body[data-page^='foundation'] .page-hero__shade {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.gallery-grid--featured .gallery-grid__item--featured {
+  grid-column: span 2;
+  aspect-ratio: 16 / 10;
+}
+
+.gallery-grid--compact {
+  gap: var(--space-2);
+}
+
+.gallery-grid--compact .gallery-grid__item {
+  aspect-ratio: 3 / 2;
+  max-height: 9.5rem;
+}
+
+.gallery-grid--compact.gallery-grid--featured .gallery-grid__item--featured {
+  aspect-ratio: 3 / 2;
+  max-height: 10.5rem;
+}
+
+@media (min-width: 768px) {
+  .gallery-grid--featured:not(.gallery-grid--compact) .gallery-grid__item--featured {
+    grid-column: span 2;
+    grid-row: span 2;
+    aspect-ratio: auto;
+    min-height: 100%;
+  }
+
+  .gallery-grid--compact {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .gallery-grid--compact.gallery-grid--featured .gallery-grid__item--featured:first-child {
+    grid-column: span 2;
+    max-height: 10.5rem;
+  }
+
+  .gallery-grid--compact.gallery-grid--featured .gallery-grid__item--featured {
+    grid-row: span 1;
+    min-height: 0;
+  }
 }
 
 .landscape-stack {

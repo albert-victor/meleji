@@ -1,0 +1,96 @@
+/* Maasai & cultural visits – spacing, hero height cap, photo crops */
+
+.inner-page--culture {
+  --culture-pad-inline: clamp(1.35rem, 5.5vw, 3.25rem);
+}
+
+.inner-page--culture .breadcrumb,
+.inner-page--culture .inner-section.container,
+.inner-page--culture .page-hero--landscape .page-hero__content {
+  padding-inline: max(var(--container-padding), var(--culture-pad-inline));
+}
+
+.inner-page--culture .foundation-story--lead {
+  max-width: 68ch;
+  padding-inline: 0;
+}
+
+.inner-page--culture .detail-section__head,
+.inner-page--culture .detail-highlight-grid {
+  padding-inline: 0;
+}
+
+/* Hero: never taller than the viewport */
+.inner-page--culture .detail-page-hero--culture.page-hero--landscape,
+.inner-page--culture .detail-page-hero--culture.page-hero--cinematic {
+  min-height: unset;
+  max-height: 100vh;
+  max-height: 100dvh;
+  height: clamp(22rem, 85vh, 100vh);
+  height: clamp(22rem, 85vh, 100dvh);
+}
+
+.inner-page--culture .detail-page-hero--culture .page-hero__media,
+.inner-page--culture .detail-page-hero--culture .page-hero__media img {
+  max-height: 100vh;
+  max-height: 100dvh;
+}
+
+.inner-page--culture .detail-page-hero--culture .page-hero__media img {
+  object-position: center 16%;
+}
+
+@media (max-width: 899px) {
+  .inner-page--culture .detail-page-hero--culture .page-hero__media img {
+    object-position: center 12%;
+  }
+}
+
+/* Gallery & splits – photo blocks capped at viewport height */
+.inner-page--culture .gallery-grid__item {
+  max-height: min(72vh, 100vh);
+  max-height: min(72vh, 100dvh);
+  aspect-ratio: 4 / 3;
+  min-height: 0;
+}
+
+.inner-page--culture .gallery-grid__item img {
+  max-height: inherit;
+  object-fit: cover;
+}
+
+.inner-page--culture .gallery-grid--featured .gallery-grid__item--featured {
+  aspect-ratio: 16 / 10;
+  min-height: 0;
+  max-height: min(75vh, 100vh);
+  max-height: min(75vh, 100dvh);
+}
+
+@media (min-width: 768px) {
+  .inner-page--culture .gallery-grid--featured:not(.gallery-grid--compact) .gallery-grid__item--featured {
+    grid-row: span 1;
+    min-height: 0;
+    max-height: min(75vh, 100vh);
+    max-height: min(75vh, 100dvh);
+  }
+}
+
+.inner-page--culture .editorial-split--culture-safari .editorial-split__media {
+  max-height: min(70vh, 100vh);
+  max-height: min(70vh, 100dvh);
+  aspect-ratio: 4 / 5;
+}
+
+.inner-page--culture .editorial-split--culture-safari .editorial-split__media img {
+  object-position: center 14%;
+}
+
+.inner-page--culture .editorial-split__body {
+  max-width: 48ch;
+}
+
+@media (min-width: 900px) {
+  .inner-page--culture .editorial-split--culture-safari {
+    gap: clamp(2rem, 5vw, 4.5rem);
+  }
+}

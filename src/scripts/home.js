@@ -14,6 +14,7 @@ import {
   revealLandingStack,
 } from './reveal-observer.js';
 import { bindVisibleInterval } from './visibility-interval.js';
+import { mountHeroStaySearch } from '../components/home-hero-stay-search.js';
 
 function hydrateHomeImages() {
   document.querySelectorAll('[data-home-img]').forEach((img) => {
@@ -25,7 +26,11 @@ function hydrateHomeImages() {
       if (img.closest('.home-hero__slides')) {
         img.sizes = '(max-width: 899px) 100vw, 58vw';
       } else {
-        img.sizes = img.closest('.story-scene__backdrop, .story-scene, .home-hero') ? '100vw' : '(max-width: 600px) 90vw, 50vw';
+        img.sizes = img.closest('.home-moments__tile')
+          ? '(max-width: 899px) 35vw, 9rem'
+          : img.closest('.story-scene__backdrop, .story-scene, .home-hero, .home-moments__backdrop')
+            ? '100vw'
+            : '(max-width: 600px) 90vw, 50vw';
       }
     } else {
       img.removeAttribute('srcset');
@@ -357,6 +362,7 @@ export function initHome() {
   initScrollRevealObserver();
   hydrateHomeImages();
   initHeaderScrollState();
+  mountHeroStaySearch(document.querySelector('[data-hero-stay-search]'));
   initHomeStayCards();
   import('./home-top-picks.js').then((m) => {
     m.initHomeTopPicks();
@@ -369,8 +375,8 @@ export function initHome() {
   initOutdoorsAutoslide(reducedMotion);
   initExperienceSafariRotators(reducedMotion);
   initFoundationCollage(reducedMotion);
-
   observeRevealTargets(document.querySelector('.site-footer'));
+  observeRevealTargets(document.querySelector('[data-home-moments]'));
   observeRevealTargets(document.querySelector('.visit-cta'));
   revealLandingStack(document);
   flushVisibleReveals(document);

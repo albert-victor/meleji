@@ -19,11 +19,14 @@ import expCoffee from '../assets/images/optimized/expCoffee-1600.webp';
 import expCoffeeSmall from '../assets/images/optimized/expCoffee-800.webp';
 import foundation from '../assets/images/brand/c21b277f-e281-400e-b10a-13b146006eea.jpg';
 import moments from '../assets/images/moments/moments.jpg';
+import specialMoments from '../assets/images/moments/special-moments.jpg';
+import specialMoments2 from '../assets/images/moments/special-moments2.jpg';
 import momentField from '../assets/images/moments/in_the_Field.jpg';
 import momentLake from '../assets/images/moments/lake duluti.jpg';
 import momentBanner from '../assets/images/moments/c1b2d090-2feb-4c12-9423-6315de68c646.jpg';
 import momentBirds from '../assets/images/moments/b876aa2f-2a96-4e7e-afd8-9c5ae5710a8d.jpg';
 import momentFalls from '../assets/images/moments/692e940a-3c6a-4bf1-9727-b7d188c4a31a.jpg';
+import momentImpact from '../assets/images/moments/Man-behind-iMPACT.jpg';
 import storyKilimanjaro from '../assets/images/destinations/mount-kilimanjaro-national-park/01.jpg';
 import foundationMain from '../assets/images/Meleji-Foundation/main_1.jpg';
 import foundationMain2 from '../assets/images/Meleji-Foundation/main2.jpg';
@@ -32,8 +35,6 @@ import foundationMain4 from '../assets/images/Meleji-Foundation/main_4.jpg';
 import foundationMain5 from '../assets/images/Meleji-Foundation/main_5.jpg';
 import foundationMain6 from '../assets/images/Meleji-Foundation/main_6.jpg';
 import storyStayScene from '../assets/images/sticky-sections/experience_4.jpg';
-import actCoffee1 from '../assets/images/safari-activities/coffee/01.jpg';
-import actCoffee2 from '../assets/images/safari-activities/coffee/02.jpg';
 import actCoffee3 from '../assets/images/safari-activities/coffee/03.jpg';
 import actSwahili1 from '../assets/images/safari-activities/swahili-food/swahili-food_class.jpg';
 import actSwahili2 from '../assets/images/safari-activities/swahili-food/swahili_food_class2.jpg';
@@ -50,8 +51,11 @@ import actWalking1 from '../assets/images/safari-activities/walking-safaris/01.j
 import actWalking2 from '../assets/images/safari-activities/walking-safaris/02.jpg';
 import actBalloon1 from '../assets/images/safari-activities/balloon-safari/01.jpg';
 import actBalloon2 from '../assets/images/safari-activities/balloon-safari/02.jpg';
-import actHadzabe1 from '../assets/images/safari-activities/hadzabe-tours/01.jpg';
-import actHadzabe2 from '../assets/images/safari-activities/hadzabe-tours/02.jpg';
+import actHadzabe1 from '../assets/images/safari-activities/hadzabe-images/d181f669-85f0-41a2-bcfc-e4a19b2e83b0.jpg';
+import actHadzabe2 from '../assets/images/safari-activities/hadzabe-images/43db3151-6d03-4458-9852-0a00b36d5ac0.jpg';
+import { MAASAI_TOUR_PHOTOS } from './maasai-tour-images.js';
+import actCoffeeTourMain from '../assets/images/safari-activities/cofee tours/main-1.jpg';
+import actCoffeeTour02 from '../assets/images/safari-activities/cofee tours/main-02.jpg';
 import { ARUSHA_CITY_MARKET_HOME } from './arusha-city-market-images.js';
 
 /** Story carousel scene keys (Stay → Explore → Experience → Give Back). */
@@ -75,11 +79,14 @@ export const HOME_IMAGES = {
   expCoffee,
   foundation,
   moments,
+  specialMoments,
+  specialMoments2,
   momentField,
   momentLake,
   momentBanner,
   momentBirds,
   momentFalls,
+  momentImpact,
   storyKilimanjaro,
   foundationMain,
   foundationMain2,
@@ -88,8 +95,8 @@ export const HOME_IMAGES = {
   foundationMain5,
   foundationMain6,
   storyStayScene,
-  actCoffee1,
-  actCoffee2,
+  actCoffee1: actCoffeeTourMain,
+  actCoffee2: actCoffeeTour02,
   actCoffee3,
   actSwahili1,
   actSwahili2,
@@ -108,6 +115,8 @@ export const HOME_IMAGES = {
   actBalloon2,
   actHadzabe1,
   actHadzabe2,
+  actMaasai1: MAASAI_TOUR_PHOTOS[0].src,
+  actMaasai2: MAASAI_TOUR_PHOTOS[1].src,
   ...ARUSHA_CITY_MARKET_HOME,
 };
 

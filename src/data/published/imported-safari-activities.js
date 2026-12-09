@@ -2,9 +2,9 @@
  * Safari activities – activity themes guests pair with Meleji stays.
  * Regenerate: node scripts/import-safari-content.mjs
  */
-import img_coffee_1 from '../../assets/images/safari-activities/coffee/01.jpg';
-import img_coffee_2 from '../../assets/images/safari-activities/coffee/02.jpg';
-import img_coffee_3 from '../../assets/images/safari-activities/coffee/03.jpg';
+import { COFFEE_TOUR_PHOTOS, COFFEE_TOUR_HERO } from '../coffee-tour-images.js';
+import { HADZABE_TOUR_PHOTOS } from '../hadzabe-tour-images.js';
+import { HADZABE_ACTIVITY_COPY } from '../hadzabe-activity-content.js';
 import img_waterfalls_1 from '../../assets/images/safari-activities/waterfalls/01.jpg';
 import img_waterfalls_2 from '../../assets/images/safari-activities/waterfalls/02.jpg';
 import img_waterfalls_3 from '../../assets/images/safari-activities/waterfalls/03.jpg';
@@ -14,9 +14,6 @@ import img_swahili_food_3 from '../../assets/images/safari-activities/swahili-fo
 import img_social_impact_1 from '../../assets/images/safari-activities/social-impact/01.jpg';
 import img_social_impact_2 from '../../assets/images/safari-activities/social-impact/02.jpg';
 import img_social_impact_3 from '../../assets/images/safari-activities/social-impact/03.jpg';
-import img_hadzabe_tours_1 from '../../assets/images/safari-activities/hadzabe-tours/01.jpg';
-import img_hadzabe_tours_2 from '../../assets/images/safari-activities/hadzabe-tours/02.jpg';
-import img_hadzabe_tours_3 from '../../assets/images/safari-activities/hadzabe-tours/03.jpg';
 import img_great_migration_1 from '../../assets/images/safari-activities/great-migration/01.jpg';
 import img_great_migration_2 from '../../assets/images/safari-activities/great-migration/02.jpg';
 import img_great_migration_3 from '../../assets/images/safari-activities/great-migration/03.jpg';
@@ -37,14 +34,12 @@ export const importedSafariActivities = [
     title: "Coffee experiences",
     slug: "coffee",
     icon: "fa-mug-hot",
-    summary: "Around 30 - 40 minutes outside of Moshi town are Materuni waterfalls. As this trip is so close by and ideal for those people with limited time but who would still like to see some of the nature and b…",
-    longDescription: "Around 30 - 40 minutes outside of Moshi town are Materuni waterfalls. As this trip is so close by and ideal for those people with limited time but who would still like to see some of the nature and beauty that this region of Tanzania has to offer. These falls are smaller than the previously described Ndoro, but still pretty impressive at 150 meters high and definitely a sight worth seeing.\n\nFrom Materuni Village we will walk some 30 minutes to the waterfall. The walk itself is extremely interesting, as you will see some smaller waterfalls and lots of waterways which are part of the irrigation system of the local farmers who grow coffee, bananas and many other fruits and vegetables.\n\nAt the waterfall, you can even refresh in the cool and crystal clear water, don’t forget to bring your swimwear! Here you will also break for lunch before doing a short tour of Materuni village to see the typical life of the Chagga tribe. The village, located at a height of around 1300 m (4300 ft) above sea level is set within a dramatic landscape of high rises and deep valleys, all covered by tropical rain forest.\n\nCoffee Tour Materuni village produces many perishable goods including yam, sugar, maize and beans. However, the main crop that is grown is coffee. In the village you will be able to learn about the process from which coffee is grown, to when it is finally poured, steaming hot into the cup.\n\nYou will pick you own coffee, remove the cover and then with coffee that has been previously dried out, crush it into coffee granules. After experiencing the complete coffee production process you will be able to enjoy your very own, satisfying and rewarding cup of fresh coffee. You will also learn how the Chagga tribe lives, such as their home set-up, the types of food they cook and eat and how they rear their animals.",
+    summary: "Materuni waterfall walks and Chagga village coffee. Homestay bean-to-cup tours booked at Meleji.",
+    longDescription: "Day trips to Materuni combine forest paths, a waterfall swim (when conditions allow), and a village coffee circuit led by local guides. Guests pick and process prepared cherries, then finish with a fresh cup.\n\nAt Meleji Homestays in Arusha, a separate guided tour takes guests through staged rooms from planting to harvest, roasting, and brewing. Each room is prepared in advance. You are the guest on the route. A Meleji tour guide leads every stage. Book homestay coffee on the experiences page.",
     context: [
-      "Around 30 - 40 minutes outside of Moshi town are Materuni waterfalls. As this trip is so close by and ideal for those people with limited time but who would still like to see some of the nature and beauty that this region of Tanzania has to offer. These falls are smaller than the previously described Ndoro, but still pretty impressive at 150 meters high and definitely a sight worth seeing.",
-      "From Materuni Village we will walk some 30 minutes to the waterfall. The walk itself is extremely interesting, as you will see some smaller waterfalls and lots of waterways which are part of the irrigation system of the local farmers who grow coffee, bananas and many other fruits and vegetables.",
-      "At the waterfall, you can even refresh in the cool and crystal clear water, don’t forget to bring your swimwear! Here you will also break for lunch before doing a short tour of Materuni village to see the typical life of the Chagga tribe. The village, located at a height of around 1300 m (4300 ft) above sea level is set within a dramatic landscape of high rises and deep valleys, all covered by tropical rain forest.",
-      "Coffee Tour Materuni village produces many perishable goods including yam, sugar, maize and beans. However, the main crop that is grown is coffee. In the village you will be able to learn about the process from which coffee is grown, to when it is finally poured, steaming hot into the cup.",
-      "You will pick you own coffee, remove the cover and then with coffee that has been previously dried out, crush it into coffee granules. After experiencing the complete coffee production process you will be able to enjoy your very own, satisfying and rewarding cup of fresh coffee. You will also learn how the Chagga tribe lives, such as their home set-up, the types of food they cook and eat and how they rear their animals.",
+      "Materuni sits above Moshi in Chagga country. Trails pass irrigation channels, coffee shambas, and smaller cascades before the main falls.",
+      "Village guides explain how coffee is grown, dried, and roasted, with hands-on steps using prepared fruit and beans.",
+      "Homestay guests can add the full seedling-to-cup circuit at Meleji with a dedicated tour guide. Materuni packages are planned through safari enquiry.",
     ],
     highlights: [
 
@@ -56,16 +51,12 @@ export const importedSafariActivities = [
       "Waterfalls",
     ],
     itinerarySample: [
-      { day: 1, title: "Typical experience", body: "Around 30 - 40 minutes outside of Moshi town are Materuni waterfalls. As this trip is so close by and ideal for those people with limited time but who would still like to see some of the nature and beauty that this region of Tanzania has to offer. These falls are smaller than the previously described Ndoro, but still pretty impressive at 150 meters high and definitely a sight worth seeing.\n\nFrom Materuni Village we will walk some 30 minutes to the waterfall. The walk itself is extremely interesting, as you will see some smaller waterfalls and lots of waterways which are part of the irrigation system of the local farmers who grow coffee, bananas and many other fruits and vegetables.\n\nAt the waterfall, you can even refresh in the cool and crystal clear water, don’t forget to bring your swimwear! Here you will also break for lunch before doing a short tour of Materuni village to see the typical life of the Chagga tribe. The village, located at a height of around 1300 m (4300 ft) above sea level is set within a dramatic landscape of high rises and deep valleys, all covered by tropical rain forest.\n\nCoffee Tour Materuni village produces many perishable goods including yam, sugar, maize and beans. However, the main crop that is grown is coffee. In the village you will be able to learn about the process from which coffee is grown, to when it is finally poured, steaming hot into the cup.\n\nYou will pick you own coffee, remove the cover and then with coffee that has been previously dried out, crush it into coffee granules. After experiencing the complete coffee production process you will be able to enjoy your very own, satisfying and rewarding cup of fresh coffee. You will also learn how the Chagga tribe lives, such as their home set-up, the types of food they cook and eat and how they rear their animals." },
+      { day: 1, title: "Typical day outline", body: "Morning pick-up from Arusha or Moshi. Walk to Materuni falls with village guides. Coffee demonstration and tasting in Materuni. Optional lunch stop. Return transfer timing confirmed on enquiry.\n\nHomestay alternative: book the Meleji guided room-to-room coffee tour when you stay in Arusha." },
     ],
-    imageSrc: img_coffee_1,
-    landscapeSrc: img_coffee_2,
-    imageAlt: "Coffee experiences – Materuni Waterfalls 02",
-    gallery: [
-      { src: img_coffee_1, alt: "Coffee experiences – Materuni Waterfalls 02" },
-      { src: img_coffee_2, alt: "Coffee experiences – Materuni Waterfalls Walking Path 14" },
-      { src: img_coffee_3, alt: "Coffee experiences – Materuni Waterfalls 03" },
-    ],
+    imageSrc: COFFEE_TOUR_HERO[0],
+    landscapeSrc: COFFEE_TOUR_HERO[1],
+    imageAlt: "Coffee tour with guest and guide",
+    gallery: COFFEE_TOUR_PHOTOS.map(({ src, alt }) => ({ src, alt })),
     href: "/pages/safaris/activities/coffee/",
     enquiryHref: "/pages/safaris/custom/?activity=coffee",
   },
@@ -184,36 +175,16 @@ export const importedSafariActivities = [
     title: "Hadzabe cultural tours",
     slug: "hadzabe-tours",
     icon: "fa-people-group",
-    summary: "Lake Eyasi is a seasonal shallow endorheic salt lake on the floor of the Great Rift Valley at the base of the Serengeti Plateau, just south of the Serengeti National Park and immediately southwest of…",
-    longDescription: "Lake Eyasi is a seasonal shallow endorheic salt lake on the floor of the Great Rift Valley at the base of the Serengeti Plateau, just south of the Serengeti National Park and immediately southwest of the Ngorongoro Crater in the Crater Highlands of Tanzania. The lake is elongated, orientated southwest to northeast, and lies in the Eyasi-Wembere branch of the Great Rift Valley\n\nThe scenery of Lake Eyasi differs dramatically to that of the surrounding areas. Compared to the Serengeti and Ngorongoro Highlands this area seems downright tropical. Palm trees border the lake and make homes for birds such as Fischer’s lovebird. Other trees in this area include the umbrella thorn acacia and sand paper bush. The weather is nearly always very hot and intense, as the lake is located in floor of the Rift Valley, the oldest rift in the world. The rift is thought to have opened over 65 million years ago, shortly after dinosaurs became extinct. To view Lake Eyasi on our Tanzania map please click here.\n\nLake Eyasi’s water levels vary greatly between the rainy and dry seasons. During the dry season the lake is virtually nonexistent and animals are forced to share what water is left, which makes for easier wildlife viewing. The lake can get quite deep during the rainy season and it attracts hippos who like to cool off in its brackish waters.\n\nThis region is particularly suited for exploring on foot, and day or half day hikes are highly recommended. It is also possible to go on a hunting trip with the Hadzabe or to visit the other tribes. Almost any time of year is a good time to visit Lake Eyasi with only April and May being questionable as they are when the long rains occur.\n\nThe Hadzabe bushmen live in this region, as do the Datoga and Mbulu tribes. A visit with the bushmen is worthwhile and they will graciously show you where and how they live and hunt. They subsist entirely off the bush and by bow hunting. Everything they use is made from local materials, including their bows which are strung with giraffe tendon and their arrows which are coated in lethal poison. Their language resembles that of Kalahari bushmen tribe (who were featured in the 1980 film ‘The Gods Must Be Crazy’) with clicking noises used.\n\nThe Datoga and Mbulu people are pastoralists, like the Masai people.\n\nBird lovers will be in paradise here, as the lake attracts vast numbers of birds of all sizes and colors. Some main birds to be found here include: Africa spoonbill, flamingos, gray headed gulls, great white pelicans, pied avocet and yellow-billed storks. The main fish found in the lake are catfish and lungfish.",
-    context: [
-      "Lake Eyasi is a seasonal shallow endorheic salt lake on the floor of the Great Rift Valley at the base of the Serengeti Plateau, just south of the Serengeti National Park and immediately southwest of the Ngorongoro Crater in the Crater Highlands of Tanzania. The lake is elongated, orientated southwest to northeast, and lies in the Eyasi-Wembere branch of the Great Rift Valley",
-      "The scenery of Lake Eyasi differs dramatically to that of the surrounding areas. Compared to the Serengeti and Ngorongoro Highlands this area seems downright tropical. Palm trees border the lake and make homes for birds such as Fischer’s lovebird. Other trees in this area include the umbrella thorn acacia and sand paper bush. The weather is nearly always very hot and intense, as the lake is located in floor of the Rift Valley, the oldest rift in the world. The rift is thought to have opened over 65 million years ago, shortly after dinosaurs became extinct. To view Lake Eyasi on our Tanzania map please click here.",
-      "Lake Eyasi’s water levels vary greatly between the rainy and dry seasons. During the dry season the lake is virtually nonexistent and animals are forced to share what water is left, which makes for easier wildlife viewing. The lake can get quite deep during the rainy season and it attracts hippos who like to cool off in its brackish waters.",
-      "This region is particularly suited for exploring on foot, and day or half day hikes are highly recommended. It is also possible to go on a hunting trip with the Hadzabe or to visit the other tribes. Almost any time of year is a good time to visit Lake Eyasi with only April and May being questionable as they are when the long rains occur.",
-      "The Hadzabe bushmen live in this region, as do the Datoga and Mbulu tribes. A visit with the bushmen is worthwhile and they will graciously show you where and how they live and hunt. They subsist entirely off the bush and by bow hunting. Everything they use is made from local materials, including their bows which are strung with giraffe tendon and their arrows which are coated in lethal poison. Their language resembles that of Kalahari bushmen tribe (who were featured in the 1980 film ‘The Gods Must Be Crazy’) with clicking noises used.",
-      "The Datoga and Mbulu people are pastoralists, like the Masai people.",
-      "Bird lovers will be in paradise here, as the lake attracts vast numbers of birds of all sizes and colors. Some main birds to be found here include: Africa spoonbill, flamingos, gray headed gulls, great white pelicans, pied avocet and yellow-billed storks. The main fish found in the lake are catfish and lungfish.",
-    ],
-    highlights: [
-
-    ],
-    relatedActivities: [
-      "Walking / Hiking",
-      "Cultural Visits",
-      "Canoeing / Kayaking",
-    ],
-    itinerarySample: [
-      { day: 1, title: "Typical experience", body: "Lake Eyasi is a seasonal shallow endorheic salt lake on the floor of the Great Rift Valley at the base of the Serengeti Plateau, just south of the Serengeti National Park and immediately southwest of the Ngorongoro Crater in the Crater Highlands of Tanzania. The lake is elongated, orientated southwest to northeast, and lies in the Eyasi-Wembere branch of the Great Rift Valley\n\nThe scenery of Lake Eyasi differs dramatically to that of the surrounding areas. Compared to the Serengeti and Ngorongoro Highlands this area seems downright tropical. Palm trees border the lake and make homes for birds such as Fischer’s lovebird. Other trees in this area include the umbrella thorn acacia and sand paper bush. The weather is nearly always very hot and intense, as the lake is located in floor of the Rift Valley, the oldest rift in the world. The rift is thought to have opened over 65 million years ago, shortly after dinosaurs became extinct. To view Lake Eyasi on our Tanzania map please click here.\n\nLake Eyasi’s water levels vary greatly between the rainy and dry seasons. During the dry season the lake is virtually nonexistent and animals are forced to share what water is left, which makes for easier wildlife viewing. The lake can get quite deep during the rainy season and it attracts hippos who like to cool off in its brackish waters.\n\nThis region is particularly suited for exploring on foot, and day or half day hikes are highly recommended. It is also possible to go on a hunting trip with the Hadzabe or to visit the other tribes. Almost any time of year is a good time to visit Lake Eyasi with only April and May being questionable as they are when the long rains occur.\n\nThe Hadzabe bushmen live in this region, as do the Datoga and Mbulu tribes. A visit with the bushmen is worthwhile and they will graciously show you where and how they live and hunt. They subsist entirely off the bush and by bow hunting. Everything they use is made from local materials, including their bows which are strung with giraffe tendon and their arrows which are coated in lethal poison. Their language resembles that of Kalahari bushmen tribe (who were featured in the 1980 film ‘The Gods Must Be Crazy’) with clicking noises used.\n\nThe Datoga and Mbulu people are pastoralists, like the Masai people.\n\nBird lovers will be in paradise here, as the lake attracts vast numbers of birds of all sizes and colors. Some main birds to be found here include: Africa spoonbill, flamingos, gray headed gulls, great white pelicans, pied avocet and yellow-billed storks. The main fish found in the lake are catfish and lungfish." },
-    ],
-    imageSrc: img_hadzabe_tours_1,
-    landscapeSrc: img_hadzabe_tours_2,
-    imageAlt: "Hadzabe cultural tours – Lake Eyasi x 29",
-    gallery: [
-      { src: img_hadzabe_tours_1, alt: "Hadzabe cultural tours – Lake Eyasi x 29" },
-      { src: img_hadzabe_tours_2, alt: "Hadzabe cultural tours – Lake Eyasi x 21" },
-      { src: img_hadzabe_tours_3, alt: "Hadzabe cultural tours – Lake Eyasi x 25" },
-    ],
+    summary: HADZABE_ACTIVITY_COPY.summary,
+    longDescription: HADZABE_ACTIVITY_COPY.longDescription,
+    context: HADZABE_ACTIVITY_COPY.context,
+    highlights: HADZABE_ACTIVITY_COPY.highlights,
+    relatedActivities: HADZABE_ACTIVITY_COPY.relatedActivities,
+    itinerarySample: HADZABE_ACTIVITY_COPY.itinerarySample,
+    imageSrc: HADZABE_TOUR_PHOTOS[0].src,
+    landscapeSrc: HADZABE_TOUR_PHOTOS[1].src,
+    imageAlt: HADZABE_TOUR_PHOTOS[0].alt,
+    gallery: HADZABE_TOUR_PHOTOS.map(({ src, alt }) => ({ src, alt })),
     href: "/pages/safaris/activities/hadzabe-tours/",
     enquiryHref: "/pages/safaris/custom/?activity=hadzabe-tours",
   },

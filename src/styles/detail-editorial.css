@@ -180,6 +180,121 @@
   object-fit: cover;
 }
 
+/* Coffee homestay – room-by-room route (not generic journey cards) */
+.inner-section--coffee-journey .detail-section__head--stack {
+  display: block;
+  margin-bottom: var(--space-4);
+}
+
+.detail-section__title--sm {
+  font-size: clamp(1.45rem, 2.8vw, 1.85rem);
+}
+
+.inner-section--coffee-journey .detail-section__lead {
+  font-size: 0.86rem;
+  max-width: 46ch;
+}
+
+.experience-journey--coffee {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.coffee-journey__step {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: var(--space-3) var(--space-4);
+  align-items: start;
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.coffee-journey__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.coffee-journey__index {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  line-height: 1;
+  color: var(--color-brand-green);
+}
+
+.coffee-journey__room {
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-brand-terracotta);
+  line-height: 1.35;
+}
+
+.coffee-journey__title {
+  margin: 0 0 0.3rem;
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--color-text);
+}
+
+.coffee-journey__text {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.65;
+  color: var(--color-text-muted);
+  max-width: 50ch;
+}
+
+.coffee-journey__thumb {
+  margin: 0;
+  width: clamp(4.75rem, 14vw, 7rem);
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.coffee-journey__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 640px) {
+  .coffee-journey__step {
+    grid-template-columns: 3.25rem minmax(0, 1fr);
+  }
+}
+
+/* Coffee experience – dense gallery (same as /pages/gallery/) + face-safe crop */
+.inner-page--coffee .coffee-experience-gallery {
+  --gallery-tile-radius: clamp(10px, 1.2vw, 16px);
+  padding-block: var(--space-5) var(--space-6);
+}
+
+.inner-page--coffee .coffee-experience-gallery .gallery-grid--dense .gallery-grid__item {
+  max-height: none;
+  box-shadow: none;
+}
+
+.inner-page--coffee .gallery-grid--people-top .gallery-grid__item img {
+  object-fit: cover;
+  object-position: top center;
+}
+
+.inner-page--coffee .inner-section--coffee-journey {
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-border);
+}
+
 .food-collage {
   display: grid;
   gap: var(--space-3);

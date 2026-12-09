@@ -31,7 +31,9 @@ export function renderFoundationLandingHero(props) {
   const eyebrow = props.eyebrow
     ? `<p class="foundation-landing-hero__eyebrow">${escapeHtml(props.eyebrow)}</p>`
     : '';
-  const lead = props.lead ? `<p class="foundation-landing-hero__lead">${escapeHtml(props.lead)}</p>` : '';
+  const lead = props.lead
+    ? `<p class="foundation-landing-hero__lead">${escapeHtml(props.lead)}</p>`
+    : '';
 
   const actions = props.actions?.length
     ? `<div class="foundation-landing-hero__actions">${props.actions

@@ -41,17 +41,30 @@ export function renderCustomSelect(props) {
 
 /**
  * Branded month calendar popover (not the native OS date picker).
- * @param {{ id: string, name: string, label: string, required?: boolean }} props
+ * @param {{
+ *   id: string,
+ *   name: string,
+ *   label: string,
+ *   required?: boolean,
+ *   value?: string,
+ *   compact?: boolean,
+ *   displayPlaceholder?: string,
+ * }} props
  */
 export function renderCalendarField(props) {
   const req = props.required ? ' required' : '';
+  const value = props.value ?? '';
+  const placeholder = props.displayPlaceholder ?? 'Pick a date';
+  const compactClass = props.compact ? ' form-field--calendar-compact' : '';
+  const labelClass = props.compact ? ' visually-hidden' : '';
   return `
-    <div class="form-field form-field--calendar" data-calendar-field>
-      <label id="${escapeHtml(props.id)}-label" for="${escapeHtml(props.id)}-trigger">${escapeHtml(props.label)}</label>
-      <input type="hidden" name="${escapeHtml(props.name)}" id="${escapeHtml(props.id)}" value=""${req} data-calendar-value />
+    <div class="form-field form-field--calendar${compactClass}" data-calendar-field>
+      <label id="${escapeHtml(props.id)}-label" class="${labelClass.trim()}" for="${escapeHtml(props.id)}-trigger">${escapeHtml(props.label)}</label>
+      <input type="hidden" name="${escapeHtml(props.name)}" id="${escapeHtml(props.id)}" value="${escapeHtml(value)}"${req} data-calendar-value />
       <button type="button" class="calendar-field__trigger" id="${escapeHtml(props.id)}-trigger" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="${escapeHtml(props.id)}-label ${escapeHtml(props.id)}-display">
         <i class="fa-solid fa-calendar-days" aria-hidden="true"></i>
-        <span class="calendar-field__display" id="${escapeHtml(props.id)}-display">Pick a date</span>
+        <span class="calendar-field__display" id="${escapeHtml(props.id)}-display">${escapeHtml(placeholder)}</span>
+        <i class="fa-solid fa-chevron-down calendar-field__chevron" aria-hidden="true"></i>
       </button>
       <div class="calendar-popover" data-calendar-popover hidden role="dialog" aria-modal="true" aria-label="${escapeHtml(props.label)}">
         <div class="calendar-popover__bar">

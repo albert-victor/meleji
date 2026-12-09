@@ -1,7 +1,7 @@
 import { SITE_ENTRY_LOGO_SRC, whenSiteEntryLogoReady } from './site-entry-logo.js';
 
 const NAV_KEY = 'meleji:nav';
-/** Safety cap only — loader stays until load or this limit, not a fixed minimum duration. */
+/** Safety cap only: loader stays until load or this limit, not a fixed minimum duration. */
 const MAX_PAGE_WAIT_MS = 8000;
 const LEAVE_FADE_MS = 460;
 
@@ -100,6 +100,9 @@ export function whenPageLoadComplete() {
   if (document.readyState === 'complete') {
     return Promise.resolve();
   }
+
+  const devCap = import.meta.env.DEV ? 1500 : MAX_PAGE_WAIT_MS;
+
   return new Promise((resolve) => {
     let settled = false;
     const finish = () => {
@@ -108,20 +111,28 @@ export function whenPageLoadComplete() {
       resolve();
     };
     window.addEventListener('load', finish, { once: true });
-    window.setTimeout(finish, MAX_PAGE_WAIT_MS);
+    window.setTimeout(finish, devCap);
   });
 }
 
-/** Dismiss when JS boot and window load (or cap) finish — duration follows page speed, not a fixed timer. */
+/** Dismiss when JS boot and window load (or cap) finish. Duration follows page speed, not a fixed timer. */
 export function dismissSiteEntryAfterBoot(bootPromise = Promise.resolve()) {
-  return Promise.all([bootPromise, whenPageLoadComplete()]).then(() => {
-    dismissSiteEntry();
-  });
+  return Promise.all([bootPromise, whenPageLoadComplete()])
+    .then(() => {
+      dismissSiteEntry();
+    })
+    .catch((err) => {
+      console.error('[site-entry] Boot or load wait failed', err);
+      dismissSiteEntry();
+    });
 }
 
 export function dismissSiteEntry() {
+  overlayEl = overlayEl || document.getElementById('site-entry');
+
   if (!shown) {
     releasePageShell();
+    shown = false;
     return;
   }
 
@@ -135,14 +146,10 @@ export function dismissSiteEntry() {
     }
 
     const finish = () => {
-      overlayEl.classList.remove('is-active', 'is-leaving', 'is-logo-ready');
-      overlayEl.hidden = true;
-      overlayEl.setAttribute('aria-hidden', 'true');
-      const img = overlayEl.querySelector('.site-entry__logo');
-      img?.classList.remove('is-ready');
       document.body.classList.remove('is-site-entry');
       releasePageShell();
       shown = false;
+      logoReadyPromise = null;
       window.scrollTo(0, 0);
     };
 
@@ -165,9 +172,20 @@ export function dismissSiteEntry() {
   });
 }
 
+function hideEntryOverlay() {
+  const el = overlayEl || document.getElementById('site-entry');
+  if (!el) return;
+  el.classList.remove('is-active', 'is-leaving', 'is-logo-ready');
+  el.hidden = true;
+  el.setAttribute('aria-hidden', 'true');
+  el.querySelector('.site-entry__logo')?.classList.remove('is-ready');
+}
+
 function releasePageShell() {
+  hideEntryOverlay();
   document.documentElement.classList.remove('meleji-entry-pending', 'meleji-entry-active', 'meleji-inner-pending');
   document.body.classList.remove('is-site-entry');
+  window.__melejiBootReleased = true;
 }
 
 function isSamePageHash(href) {
@@ -221,6 +239,15 @@ export function initSiteEntryNav() {
     true,
   );
 
+  window.addEventListener('pagehide', () => {
+    try {
+      const key = `meleji:scroll:${window.location.pathname}${window.location.search}`;
+      sessionStorage.setItem(key, String(Math.round(window.scrollY || 0)));
+    } catch {
+      /* ignore */
+    }
+  });
+
   window.addEventListener('pageshow', (event) => {
     if (event.persisted) {
       sessionStorage.removeItem(NAV_KEY);
@@ -232,7 +259,6 @@ export function initSiteEntryNav() {
       }
       shown = false;
       logoReadyPromise = null;
-      window.scrollTo(0, 0);
     }
   });
 }

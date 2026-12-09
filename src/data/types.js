@@ -25,7 +25,7 @@
  * @property {string} [longDescription]
  * @property {string[]} [amenities]
  * @property {string} [bookingHref]
- * @property {string} href
+ * @property {string} [href] – detail page; only `shared-rooms` and `deluxe-rooms`
  */
 
 /**

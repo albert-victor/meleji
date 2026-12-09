@@ -1,5 +1,6 @@
 ﻿import { CONTACT, buildWhatsAppHref } from '../data/contact.js';
 import { getBookingRoomSelectOptions } from '../data/booking-room-options.js';
+import { getBookingRentalSelectOptions } from '../data/booking-rental-options.js';
 import { COFFEE_HOMESTAY, FOOD_PRICING, FOUNDATION_PRICING } from '../data/pricing.js';
 import { escapeHtml } from '../utils/html.js';
 import { renderButton } from './button.js';
@@ -76,7 +77,7 @@ function renderExperienceFields(id, experienceSlug = '') {
     }));
     return `
       <div class="form-field form-field--full">
-        <p class="form-field__hint text-small text-muted">Homestay coffee with Mgei – full journey from bean to cup. $${COFFEE_HOMESTAY.perPerson} per person.</p>
+        <p class="form-field__hint text-small text-muted">Homestay coffee tour with a Meleji guide – full journey from cherry to cup. $${COFFEE_HOMESTAY.perPerson} per person.</p>
       </div>
       ${renderCustomSelect({
         id: `${id}-coffee-guests`,
@@ -88,6 +89,35 @@ function renderExperienceFields(id, experienceSlug = '') {
       ${renderCalendarField({ id: `${id}-coffee-date`, name: 'experience_date', label: 'Preferred date' })}`;
   }
   return '';
+}
+
+/**
+ * @param {string} id
+ * @param {Record<string, string>} [prefill]
+ */
+function renderRentalFields(id, prefill = {}) {
+  const vehicle = prefill.rental_vehicle ?? '';
+  return `
+    ${renderCustomSelect({
+      id: `${id}-rental-vehicle`,
+      name: 'rental_vehicle',
+      label: 'Vehicle (required)',
+      required: true,
+      options: getBookingRentalSelectOptions(vehicle),
+    })}
+    ${renderCustomSelect({
+      id: `${id}-rental-driver`,
+      name: 'rental_driver',
+      label: 'Driver',
+      options: [
+        { value: 'self', label: 'Self-drive (where permitted)', selected: true },
+        { value: 'with-driver', label: 'With driver – discuss on enquiry' },
+      ],
+    })}
+    <div class="form-field form-field--full">
+      <label for="${id}-pickup-location">Pick-up location</label>
+      <input id="${id}-pickup-location" name="pickup_location" type="text" placeholder="Meleji Homestays / Kilimanjaro Airport / town centre…" />
+    </div>`;
 }
 
 function renderSafariPackageFields(id) {
@@ -140,7 +170,7 @@ function renderFoundationFields(id) {
  *   intro?: string,
  *   hiddenFields?: Record<string, string>,
  *   experienceSlug?: string,
- *   bookingMode?: 'stay' | 'experience' | 'foundation' | 'coffee' | 'food' | 'safari-package',
+ *   bookingMode?: 'stay' | 'rental' | 'experience' | 'foundation' | 'coffee' | 'food' | 'safari-package',
  *   prefill?: Record<string, string>,
  *   formClass?: string,
  *   minimal?: boolean,
@@ -160,6 +190,7 @@ export function renderEnquiryForm(options) {
 
   const phoneRequired =
     options.bookingMode === 'stay' ||
+    options.bookingMode === 'rental' ||
     options.bookingMode === 'experience' ||
     options.bookingMode === 'coffee' ||
     options.bookingMode === 'food' ||
@@ -176,15 +207,52 @@ export function renderEnquiryForm(options) {
     : `${nameField}${emailField}${phoneField}`;
 
   const stayFields = renderStayFields(id, options.prefill, Boolean(options.bookingLayout));
-  const bookingFields =
-    topic === 'booking' || options.bookingMode === 'stay'
-      ? options.bookingLayout
-        ? `${formRow(
-            renderCalendarField({ id: `${id}-arrival`, name: 'arrival', label: 'Arrival (required)', required: true }),
-            renderCalendarField({ id: `${id}-departure`, name: 'departure', label: 'Departure (required)', required: true }),
-          )}<div class="form-field form-field--full"><label for="${id}-guests">Number of guests</label><input id="${id}-guests" name="guests" type="number" min="1" max="100" inputmode="numeric" value="1" /></div>${stayFields}`
-        : `${renderCalendarField({ id: `${id}-arrival`, name: 'arrival', label: 'Arrival (required)', required: true })}${renderCalendarField({ id: `${id}-departure`, name: 'departure', label: 'Departure (required)', required: true })}<div class="form-field"><label for="${id}-guests">Number of guests</label><input id="${id}-guests" name="guests" type="number" min="1" max="100" inputmode="numeric" /></div>${stayFields}`
-      : '';
+  const rentalFields = renderRentalFields(id, options.prefill);
+  const rentalBookingFields = options.bookingLayout
+    ? `${formRow(
+        renderCalendarField({ id: `${id}-pickup`, name: 'pickup_date', label: 'Pick-up date (required)', required: true }),
+        renderCalendarField({ id: `${id}-return`, name: 'return_date', label: 'Return date (required)', required: true }),
+      )}${rentalFields}`
+    : `${renderCalendarField({ id: `${id}-pickup`, name: 'pickup_date', label: 'Pick-up date (required)', required: true })}${renderCalendarField({ id: `${id}-return`, name: 'return_date', label: 'Return date (required)', required: true })}${rentalFields}`;
+
+  const stayPrefill = options.prefill ?? {};
+  const guestCount = stayPrefill.guests ?? '1';
+  const stayBookingFields = options.bookingLayout
+    ? `${formRow(
+        renderCalendarField({
+          id: `${id}-arrival`,
+          name: 'arrival',
+          label: 'Arrival (required)',
+          required: true,
+          value: stayPrefill.arrival,
+        }),
+        renderCalendarField({
+          id: `${id}-departure`,
+          name: 'departure',
+          label: 'Departure (required)',
+          required: true,
+          value: stayPrefill.departure,
+        }),
+      )}<div class="form-field form-field--full"><label for="${id}-guests">Number of guests</label><input id="${id}-guests" name="guests" type="number" min="1" max="100" inputmode="numeric" value="${escapeHtml(guestCount)}" /></div>${stayFields}`
+    : `${renderCalendarField({
+        id: `${id}-arrival`,
+        name: 'arrival',
+        label: 'Arrival (required)',
+        required: true,
+        value: stayPrefill.arrival,
+      })}${renderCalendarField({
+        id: `${id}-departure`,
+        name: 'departure',
+        label: 'Departure (required)',
+        required: true,
+        value: stayPrefill.departure,
+      })}<div class="form-field"><label for="${id}-guests">Number of guests</label><input id="${id}-guests" name="guests" type="number" min="1" max="100" inputmode="numeric" value="${escapeHtml(guestCount)}" /></div>${stayFields}`;
+
+  let bookingFields = '';
+  if (topic === 'booking' || options.bookingMode === 'stay' || options.bookingMode === 'rental') {
+    bookingFields =
+      options.bookingMode === 'rental' ? rentalBookingFields : stayBookingFields;
+  }
 
   const experienceFields =
     options.bookingMode === 'experience' || options.bookingMode === 'coffee' || options.bookingMode === 'food'
@@ -217,6 +285,7 @@ export function renderEnquiryForm(options) {
 
   const showEstimate =
     options.bookingMode === 'stay' ||
+    options.bookingMode === 'rental' ||
     options.bookingMode === 'coffee' ||
     options.bookingMode === 'food';
 
@@ -266,6 +335,8 @@ export function initEnquiryForms(root = document) {
   root.querySelectorAll('[data-enquiry-form]').forEach((form) => {
     const departure = form.elements.namedItem('departure');
     const arrival = form.elements.namedItem('arrival');
+    const returnDate = form.elements.namedItem('return_date');
+    const pickupDate = form.elements.namedItem('pickup_date');
     const followup = form.querySelector('[data-enquiry-followup]');
     const resetPrepared = () => {
       if (followup) followup.hidden = true;
@@ -282,6 +353,13 @@ export function initEnquiryForms(root = document) {
         departure.setCustomValidity(
           departure.value && arrival.value && departure.value <= arrival.value
             ? 'Departure must be after arrival.'
+            : '',
+        );
+      }
+      if (returnDate && pickupDate && 'setCustomValidity' in returnDate) {
+        returnDate.setCustomValidity(
+          returnDate.value && pickupDate.value && returnDate.value <= pickupDate.value
+            ? 'Return must be after pick-up.'
             : '',
         );
       }

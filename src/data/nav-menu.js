@@ -13,10 +13,11 @@ export const primaryNav = [
 export const menuPrimary = [
   { label: 'Home', href: '/' },
   { label: 'Accommodation', href: '/pages/accommodation/' },
+  { label: 'Meleji Foundation', href: '/pages/foundation/' },
   { label: 'Safaris & Tours', href: '/pages/safaris/' },
   { label: 'Local Experiences', href: '/pages/experiences/' },
-  { label: 'Meleji Foundation', href: '/pages/foundation/' },
-  { label: 'Book Your Stay', href: '/pages/booking/' },
+  { label: 'Car Rental', href: '/pages/car-rental/' },
+  { label: 'Book Your Stay', href: '/pages/booking/', accent: true },
 ];
 
 /** Side column – quieter routes with hospitality-led labels. */
@@ -114,6 +115,7 @@ export const menuRails = [
       { label: 'Destinations', href: '/pages/safaris/destinations/' },
       { label: 'Tailor-made safari', href: '/pages/safaris/custom/' },
       { label: 'Local experiences', href: '/pages/experiences/' },
+      { label: 'Car rental', href: '/pages/car-rental/' },
     ],
   },
   {

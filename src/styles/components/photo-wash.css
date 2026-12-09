@@ -56,7 +56,6 @@
   a.m-card:hover .meleji-card-photo__shade,
   article.m-card:hover .meleji-card-photo__shade,
   .stay-card:hover .meleji-card-photo__shade,
-  .stay-card:has(.stay-card__surface:hover) .meleji-card-photo__shade,
   .foundation-sponsor-card:hover .meleji-card-photo__shade,
   figure.meleji-card-photo:hover .meleji-card-photo__shade {
     opacity: var(--meleji-card-wash-opacity-hover, 0.22);
@@ -71,7 +70,7 @@
   a.m-card:hover .meleji-card-photo > img,
   article.m-card:hover .meleji-card-photo > img,
   .stay-card:hover .meleji-card-photo .stay-card__hero,
-  .stay-card:has(.stay-card__surface:hover) .meleji-card-photo .stay-card__hero,
+  .stay-card--luxury:hover .meleji-card-photo .stay-card__hero,
   .foundation-sponsor-card:hover .meleji-card-photo > img,
   figure.meleji-card-photo:hover > img {
     transform: scale(var(--meleji-card-photo-zoom, 1.04));
@@ -152,14 +151,15 @@
 }
 
 .card-grid--stay-catalog .stay-card__media {
-  max-height: clamp(10.5rem, 24vw, 12.5rem);
+  aspect-ratio: 16 / 9;
+  max-height: clamp(8.75rem, 20vw, 11.5rem);
 }
 
 .home-top-carousel .csp-card__media--dest,
 .home-top-carousel .csp-card__media--package,
 .home-top-carousel--stay .stay-card__media {
-  aspect-ratio: 4 / 3;
-  max-height: clamp(9.5rem, 42vw, 11.25rem);
+  aspect-ratio: 16 / 9;
+  max-height: clamp(8.5rem, 32vw, 11rem);
 }
 
 /* Page-end CTA – dark scrim only */

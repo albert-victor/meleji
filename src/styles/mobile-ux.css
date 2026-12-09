@@ -31,10 +31,6 @@
     height: clamp(7rem, 30vw, 9rem);
   }
 
-  .home-hero--collage .home-hero__float--upper {
-    right: 0;
-  }
-
   .detail-section__head {
     flex-direction: column;
     align-items: flex-start;
@@ -53,6 +49,18 @@
   .page-hero__title {
     font-size: clamp(2rem, 8vw, 2.85rem);
     max-width: 18ch;
+  }
+
+  /* Inner landing heroes: headline only on small screens; homepage collage keeps its lead */
+  .page-hero__lead,
+  .foundation-landing-hero__lead {
+    display: none;
+  }
+
+  .page-hero--landscape .page-hero__actions,
+  .page-hero--cinematic .page-hero__actions,
+  .foundation-landing-hero__actions {
+    margin-top: var(--space-5);
   }
 }
 

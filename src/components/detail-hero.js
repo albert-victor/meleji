@@ -23,6 +23,7 @@ export function collageImagesFromEntity(entity) {
  *   title: string,
  *   lead?: string,
  *   images: { src: string, alt: string, width?: number, height?: number }[],
+ *   imageObjectPosition?: string,
  *   actions?: { label: string, href: string, variant?: string, slide?: boolean }[],
  *   className?: string,
  * }} props
@@ -37,6 +38,7 @@ export function renderDetailEditorialHero(props) {
     lead: props.lead,
     imageSrc: primary?.src,
     imageAlt: primary?.alt ?? '',
+    imageObjectPosition: props.imageObjectPosition,
     actions: props.actions,
     className: ['detail-page-hero', props.className].filter(Boolean).join(' '),
   });

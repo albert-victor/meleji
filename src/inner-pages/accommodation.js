@@ -13,6 +13,7 @@ import { publishedExperiences } from '../data/published/experiences.js';
 import { getRoomBySlug } from '../data/published/lookup.js';
 import { STAY_PRICING } from '../data/pricing.js';
 import { CONTACT } from '../data/contact.js';
+import { buildBookingHref } from '../utils/booking-routes.js';
 import { escapeHtml } from '../utils/html.js';
 import propertyHero from '../assets/images/optimized/hero-1920.webp';
 import { CINEMATIC_HERO_IMAGES } from '../data/cinematic-hero-images.js';
@@ -146,7 +147,13 @@ export function renderRoomDetail(slug) {
           imageAlt: room.imageAlt,
         }),
         actions: [
-          { label: 'Book this room', href: '#room-booking' },
+          {
+            label: 'Book now',
+            href: buildBookingHref({
+              room: room.slug,
+              occupancy: room.slug === 'deluxe-rooms' ? 'double' : 'single',
+            }),
+          },
           { label: 'All rooms', href: '/pages/accommodation/', variant: 'secondary', slide: false },
         ],
       })}
@@ -168,10 +175,10 @@ export function renderRoomDetail(slug) {
       <section class="inner-section container container--narrow" id="room-booking">
         ${renderEnquiryRedirectPanel({
           heading: 'Book this room',
-          intro: 'Opens the booking form with this room type and guide rate – add dates and send by email or WhatsApp.',
+          intro: 'Opens the booking form with this room already selected – add dates and send by email or WhatsApp.',
           intent: 'stay',
           context: { room: room.slug },
-          buttonLabel: 'Book this room',
+          buttonLabel: 'Book now',
           useBookingPage: true,
         })}
         <p class="text-muted text-small">Optional: mention coffee or meal experiences in your message.</p>

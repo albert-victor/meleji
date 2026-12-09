@@ -1,4 +1,5 @@
 import { getStayNightlyQuote, stayPrefillFromSearchParams } from '../data/booking-room-options.js';
+import { getRentalDailyQuote, rentalPrefillFromSearchParams } from '../data/booking-rental-options.js';
 import { COFFEE_HOMESTAY, FOOD_PRICING } from '../data/pricing.js';
 
 function parseDate(value) {
@@ -68,11 +69,52 @@ function bindCoffeeEstimate(form) {
     updateEstimate(
       form,
       `USD ${total} estimated (${count} guest${count === 1 ? '' : 's'} × USD ${COFFEE_HOMESTAY.perPerson})`,
-      'Homestay coffee with Mgei – final headcount confirmed on WhatsApp.',
+      'Homestay coffee tour – final headcount confirmed on WhatsApp.',
     );
   };
   form.addEventListener('input', recalc);
   form.addEventListener('change', recalc);
+}
+
+function bindRentalEstimate(form) {
+  const pickup = form.elements.namedItem('pickup_date');
+  const returnDate = form.elements.namedItem('return_date');
+  const vehicle = form.elements.namedItem('rental_vehicle');
+
+  const recalc = () => {
+    const dayCount = nightsBetween(pickup?.value, returnDate?.value);
+    if (!dayCount || !vehicle?.value) {
+      updateEstimate(form, '', '');
+      return;
+    }
+    const quote = getRentalDailyQuote(vehicle.value);
+    if (!quote) {
+      updateEstimate(form, '', '');
+      return;
+    }
+    const total = quote.daily * dayCount;
+    updateEstimate(
+      form,
+      `USD ${total} guide total (${dayCount} day${dayCount === 1 ? '' : 's'})`,
+      `${quote.label} Fuel, driver, and insurance confirmed on enquiry.`,
+    );
+  };
+
+  form.addEventListener('input', recalc);
+  form.addEventListener('change', recalc);
+}
+
+function applyRentalPrefillFromUrl(form) {
+  if (form.dataset.bookingMode !== 'rental') return;
+  const prefill = rentalPrefillFromSearchParams(new URLSearchParams(window.location.search));
+  const vehicle = form.elements.namedItem('rental_vehicle');
+  if (vehicle instanceof HTMLInputElement && prefill.rental_vehicle && !vehicle.value) {
+    vehicle.value = prefill.rental_vehicle;
+  }
+  const driver = form.elements.namedItem('rental_driver');
+  if (driver instanceof HTMLInputElement && prefill.rental_driver && !driver.value) {
+    driver.value = prefill.rental_driver;
+  }
 }
 
 function bindFoodEstimate(form) {
@@ -119,6 +161,44 @@ function applyStayPrefillFromUrl(form) {
   if (occ instanceof HTMLInputElement && prefill.occupancy && !occ.value) {
     occ.value = prefill.occupancy;
   }
+  const arrival = form.elements.namedItem('arrival');
+  const departure = form.elements.namedItem('departure');
+  const guests = form.elements.namedItem('guests');
+  if (arrival instanceof HTMLInputElement && prefill.arrival && !arrival.value) {
+    arrival.value = prefill.arrival;
+    syncCalendarDisplay(form, 'arrival', prefill.arrival);
+  }
+  if (departure instanceof HTMLInputElement && prefill.departure && !departure.value) {
+    departure.value = prefill.departure;
+    syncCalendarDisplay(form, 'departure', prefill.departure);
+  }
+  if (guests instanceof HTMLInputElement && prefill.guests && !guests.value) {
+    guests.value = prefill.guests;
+  }
+}
+
+function syncCalendarDisplay(form, name, iso) {
+  const hidden = form.elements.namedItem(name);
+  if (!(hidden instanceof HTMLInputElement)) return;
+  const display = form.querySelector(`#${hidden.id}-display`);
+  if (!display || !iso) return;
+  const [y, m, d] = iso.split('-').map(Number);
+  if (!y || !m || !d) return;
+  const months = [
+    'Jan',
+    'Feb',
+    'Mar',
+    'Apr',
+    'May',
+    'Jun',
+    'Jul',
+    'Aug',
+    'Sep',
+    'Oct',
+    'Nov',
+    'Dec',
+  ];
+  display.textContent = `${months[m - 1]} ${d}, ${y}`;
 }
 
 function syncCustomSelectFromHidden(form, name) {
@@ -143,6 +223,13 @@ export function initBookingEstimates(root = document) {
       syncCustomSelectFromHidden(form, 'room');
       syncCustomSelectFromHidden(form, 'occupancy');
       bindStayEstimate(form);
+      form.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    if (mode === 'rental') {
+      applyRentalPrefillFromUrl(form);
+      syncCustomSelectFromHidden(form, 'rental_vehicle');
+      syncCustomSelectFromHidden(form, 'rental_driver');
+      bindRentalEstimate(form);
       form.dispatchEvent(new Event('change', { bubbles: true }));
     }
     if (mode === 'coffee') bindCoffeeEstimate(form);

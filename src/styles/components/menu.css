@@ -258,11 +258,11 @@ body.page--home.is-menu-open .site-header .site-header__lockup {
   flex-direction: column;
   justify-content: space-between;
   flex: 1 1 auto;
-  gap: clamp(0.35rem, 1.4vh, 0.85rem);
+  gap: clamp(0.28rem, 1.05vh, 0.62rem);
   margin: 0;
   padding: 0.15rem 0 0.35rem;
   list-style: none;
-  min-height: min(46vh, 24rem);
+  min-height: min(44vh, 23rem);
 }
 
 .site-menu__item {
@@ -290,7 +290,7 @@ body.page--home.is-menu-open .site-header .site-header__lockup {
   font-family: var(--font-heading);
   font-style: italic;
   font-weight: 400;
-  font-size: clamp(1.55rem, 2.65vw, 2.35rem);
+  font-size: clamp(1.42rem, 2.35vw, 2.05rem);
   line-height: 1.12;
   letter-spacing: -0.015em;
   color: #fff9f0;
@@ -312,6 +312,17 @@ body.page--home.is-menu-open .site-header .site-header__lockup {
 
 .site-menu__link.is-active {
   color: var(--color-brand-yellow);
+}
+
+.site-menu__link--accent {
+  color: color-mix(in srgb, var(--color-brand-yellow) 92%, #fff);
+}
+
+.site-menu__link--accent .site-menu__mark,
+.site-menu__link--accent:hover .site-menu__mark,
+.site-menu__link--accent:focus-visible .site-menu__mark {
+  width: min(100%, 11rem);
+  opacity: 1;
 }
 
 .site-menu__index {

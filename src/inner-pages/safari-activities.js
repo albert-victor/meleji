@@ -85,7 +85,12 @@ export function renderSafariActivityDetail(slug) {
 
   const homestayCoffeeLink =
     slug === 'coffee'
-      ? `<p class="text-muted text-small" style="margin-top: var(--space-4)"><a href="/pages/experiences/coffee/">Homestay coffee with Mgei</a> is booked separately at the property (USD 30 per person).</p>`
+      ? `<p class="text-muted text-small" style="margin-top: var(--space-4)"><a href="/pages/experiences/coffee/">Homestay coffee tour</a> with a Meleji guide is booked at the property (USD 30 per person).</p>`
+      : '';
+
+  const lakeEyasiDestinationLink =
+    slug === 'hadzabe-tours'
+      ? `<p class="text-muted text-small" style="margin-top: var(--space-4)"><a href="/pages/safaris/destinations/lake-eyasi/">Lake Eyasi destination</a> – lake seasons, birds, and area context separate from this cultural booking.</p>`
       : '';
 
   const relatedLabels = activity.relatedActivities ?? [];
@@ -158,6 +163,7 @@ export function renderSafariActivityDetail(slug) {
           <h2>About this activity</h2>
           ${context || `<p class="text-muted">${escapeHtml(activity.longDescription)}</p>`}
           ${homestayCoffeeLink}
+          ${lakeEyasiDestinationLink}
           ${sampleItinerary ? `<h2 style="margin-top: var(--space-8)">Sample day outline</h2>${sampleItinerary}` : ''}
         </div>
         <aside class="info-panel page-split__aside">
@@ -175,7 +181,7 @@ export function renderSafariActivityDetail(slug) {
       </section>
       ${
         activity.gallery?.length
-          ? `<section class="inner-section container"><h2>Photos</h2>${renderGallery(activity.gallery)}</section>`
+          ? `<section class="inner-section container"><h2>Photos</h2>${renderGallery(activity.gallery, { featuredCount: slug === 'hadzabe-tours' || slug === 'coffee' ? 1 : 0, compact: slug === 'hadzabe-tours' || slug === 'coffee' })}</section>`
           : ''
       }
       ${packageSection}

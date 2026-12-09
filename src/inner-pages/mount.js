@@ -18,6 +18,7 @@ import {
 import { renderBooking, renderGalleryPage } from './general.js';
 import { renderAbout } from './about.js';
 import { renderContact } from './contact.js';
+import { renderCarRentalOverview } from './car-rental.js';
 import { renderNotFound } from './not-found.js';
 
 const handlers = {
@@ -39,6 +40,7 @@ const handlers = {
   'foundation-impact': () => renderFoundationImpact(),
   about: () => renderAbout(),
   contact: () => renderContact(),
+  'car-rental': () => renderCarRentalOverview(),
   booking: () => renderBooking(),
   gallery: () => renderGalleryPage(),
   'not-found': () => renderNotFound(),

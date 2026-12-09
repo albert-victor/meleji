@@ -1,59 +1,63 @@
 import food1 from '../assets/images/safari-activities/swahili-food/swahili-food_class.jpg';
 import food2 from '../assets/images/safari-activities/swahili-food/swahili_food_class2.jpg';
 import expFood from '../assets/images/optimized/expFood-1600.webp';
-import expCoffee from '../assets/images/optimized/expCoffee-1600.webp';
-import intro from '../assets/images/optimized/intro-1600.webp';
-import fieldImg from '../assets/images/accommodation/I_the_field.jpg';
+import { COFFEE_TOUR_STEP_IMAGES } from './coffee-tour-images.js';
 import waterfallImg from '../assets/images/sticky-sections/waterfalls_1.jpg';
 import momentsImg from '../assets/images/moments/moments.jpg';
 import momentField from '../assets/images/moments/in_the_Field.jpg';
-import culturalTourHero from '../assets/images/safari-activities/local_markets1.jpg';
-import culturalTourStreet from '../assets/images/safari-activities/city_tours/local_markets2.jpg';
-import foundationCommunity from '../assets/images/Meleji-Foundation/main_6.jpg';
 import momentBanner from '../assets/images/moments/c1b2d090-2feb-4c12-9423-6315de68c646.jpg';
 import { COFFEE_HOMESTAY, EXPERIENCE_CULTURE, FOOD_PRICING, FOUNDATION_PRICING, formatUsd } from './pricing.js';
 
-/** @type {{ step: number, title: string, body: string, image?: { src: string, alt: string } }[]} */
+/** @type {{ step: number, room: string, title: string, body: string, image?: { src: string, alt: string } }[]} */
 export const COFFEE_JOURNEY_STEPS = [
   {
     step: 1,
-    title: 'Introduction to coffee growing',
-    body: 'Mgei explains how coffee fits into the homestay setting and what you will see during the session.',
-    image: { src: expCoffee, alt: 'Coffee session with hosts at Meleji Homestays' },
+    room: 'Arrival room',
+    title: 'Meet your Meleji guide',
+    body: 'You are the guest on this tour. A Meleji tour guide leads the route while hosts set the welcome at the homestay. Expect a relaxed morning or afternoon, with pace suited to your group.',
+    image: COFFEE_TOUR_STEP_IMAGES[0],
   },
   {
     step: 2,
-    title: 'Plants and cultivation',
-    body: 'Walk through how seedlings are cared for, shade, and seasonal tasks that farmers watch throughout the year.',
-    image: { src: fieldImg, alt: 'Outdoor grounds at Meleji Homestays' },
+    room: 'Shamba display',
+    title: 'Where coffee is planted',
+    body: 'The circuit starts with a prepared display of shrubs, shade, and seasonal care. You see how coffee is planted and tended here in the north. There is no waiting for new plants to mature.',
+    image: COFFEE_TOUR_STEP_IMAGES[1],
   },
   {
     step: 3,
+    room: 'Picking station',
     title: 'Cherries and harvest',
-    body: 'See how ripe cherries are selected and why timing matters before processing begins.',
-    image: { src: intro, alt: 'Homestay courtyard and seating in Arusha' },
+    body: 'Your guide shows how farmers spot ripe cherries and why timing matters. You handle prepared fruit at a picking station and learn what happens before processing begins.',
+    image: COFFEE_TOUR_STEP_IMAGES[2],
   },
   {
     step: 4,
+    room: 'Processing bay',
     title: 'Processing and drying',
-    body: 'Follow cherries from pulping through drying – stages vary with weather and batch size.',
+    body: 'Move into the next room for pulping, washing, and drying demonstrations. Batches on show reflect real farm practice and shift with the season.',
+    image: COFFEE_TOUR_STEP_IMAGES[3],
   },
   {
     step: 5,
+    room: 'Roasting room',
     title: 'Roasting',
-    body: 'Watch beans change colour and aroma as they roast, with Mgei explaining heat and timing.',
-    image: { src: expCoffee, alt: 'Roasted coffee at Meleji Homestays' },
+    body: 'Watch beans change colour and aroma in the roasting space. Your guide explains heat, timing, and how roast level shapes the cup you will taste later.',
+    image: COFFEE_TOUR_STEP_IMAGES[4],
   },
   {
     step: 6,
+    room: 'Brew corner',
     title: 'Grinding and brewing',
-    body: 'Grind freshly roasted beans and brew using methods available at the homestay.',
+    body: 'Grind the roast you followed through the circuit and brew with methods kept ready at the homestay. You take part as much or as little as you prefer.',
+    image: COFFEE_TOUR_STEP_IMAGES[5],
   },
   {
     step: 7,
-    title: 'Tasting your cup',
-    body: `Sit down to taste the coffee you helped prepare. ${formatUsd(COFFEE_HOMESTAY.perPerson)} per person – total depends on guest count, confirmed on enquiry.`,
-    image: { src: expCoffee, alt: 'Coffee tasting at the homestay' },
+    room: 'Tasting table',
+    title: 'Your cup at the table',
+    body: `Finish with a served tasting of the coffee you traced from cherry to cup. Guide rate ${formatUsd(COFFEE_HOMESTAY.perPerson)} per person. Each guest books a ticket. The team confirms headcount on enquiry.`,
+    image: COFFEE_TOUR_STEP_IMAGES[6],
   },
 ];
 
@@ -79,24 +83,18 @@ export const FOOD_PRICING_NOTES = [
 ];
 
 export const CULTURE_DETAIL = {
-  images: [
-    { src: culturalTourHero, alt: 'Stalls and spice rows on a guided Arusha market morning' },
-    { src: culturalTourStreet, alt: 'Walking Arusha streets with a local guide' },
-    { src: momentField, alt: 'Hosts and guests together near Arusha' },
-    { src: foundationCommunity, alt: 'Approved foundation visit when pre-arranged' },
-  ],
   panels: [
     {
-      title: 'Community-led introductions',
-      body: 'Visits are arranged when local hosts have time and when introductions respect household privacy.',
+      title: 'Hosts first, at the homestay',
+      body: 'You meet your Meleji guide in Arusha. They outline dress, gifts, photography, and what the day might include before any community time.',
     },
     {
-      title: 'Foundation visits',
-      body: 'Time at Meleji Children Foundation follows safeguarding guidance on the foundation pages – never unannounced.',
+      title: 'Foundation time (separate booking)',
+      body: 'Approved visits to Meleji Children Foundation follow safeguarding on our foundation pages. Cultural Maasai days and foundation days are booked on their own terms.',
     },
     {
-      title: 'Timing and pace',
-      body: 'Half-day or single-activity visits suit most guests. The team shares what is realistic before you confirm.',
+      title: 'Half-day or safari add-on',
+      body: 'Most cultural visits suit a morning or afternoon from town. On multi-day safaris, the team suggests realistic slots so wildlife drives and community time are not rushed.',
     },
   ],
   pricingTiers: [
@@ -144,7 +142,7 @@ export const COFFEE_PRICING_TIERS = [
 export const NATURE_DETAIL = {
   images: [
     { src: waterfallImg, alt: 'Forest waterfall outing with a guide' },
-    { src: fieldImg, alt: 'Trails and open ground near the homestay' },
+    { src: momentsImg, alt: 'Trails and open ground near the homestay' },
     { src: momentField, alt: 'Guests walking with hosts in the Arusha countryside' },
   ],
   panels: [

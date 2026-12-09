@@ -5,12 +5,15 @@ html.meleji-entry-pending body {
   background: #faf6f0;
 }
 
-html.meleji-entry-pending body > :not(#site-entry):not(script):not(#meleji-entry-arm) {
-  visibility: hidden !important;
+/* Page paints under the cream overlay; do not use visibility:hidden on body (causes blank after dismiss). */
+
+html:not(.meleji-entry-pending) body > :not(script) {
+  visibility: visible;
 }
 
 html.meleji-entry-pending #site-entry.site-entry.is-active {
   visibility: visible !important;
+  pointer-events: auto;
 }
 
 .site-entry {

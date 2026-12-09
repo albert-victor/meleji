@@ -7,6 +7,7 @@ import { renderButton } from './button.js';
  *   title: string,
  *   body?: string | string[],
  *   image: { src: string, alt: string, width?: number, height?: number },
+ *   imageObjectPosition?: string,
  *   reverse?: boolean,
  *   className?: string,
  *   action?: { label: string, href: string },
@@ -27,6 +28,9 @@ export function renderEditorialSplit(props) {
     : '';
   const reverseClass = props.reverse ? ' editorial-split--reverse' : '';
   const extra = props.className ? ` ${props.className}` : '';
+  const imagePositionAttr = props.imageObjectPosition
+    ? ` style="object-position: ${escapeHtml(props.imageObjectPosition)}"`
+    : '';
 
   return `
     <section class="editorial-split${reverseClass}${extra}" data-reveal>
@@ -43,7 +47,7 @@ export function renderEditorialSplit(props) {
           width="${props.image.width ?? 1200}"
           height="${props.image.height ?? 900}"
           loading="lazy"
-          decoding="async"
+          decoding="async"${imagePositionAttr}
         />
       </figure>
     </section>`;

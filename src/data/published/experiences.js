@@ -1,7 +1,8 @@
 import foodImg from '../../assets/images/optimized/expFood-1600.webp';
+import { COFFEE_TOUR_HERO } from '../coffee-tour-images.js';
 import coffeeImg from '../../assets/images/optimized/expCoffee-1600.webp';
-import culturalTourHero from '../../assets/images/safari-activities/local_markets1.jpg';
-import culturalTourInset from '../../assets/images/moments/in_the_Field.jpg';
+import { MAASAI_TOUR_PHOTOS } from '../maasai-tour-images.js';
+import { MAASAI_CULTURE_HERO_PHOTO, MAASAI_CULTURE_IMAGE_POSITION } from '../maasai-cultural-content.js';
 import natureImg from '../../assets/images/optimized/waterfall-1600.webp';
 import waterfallImg from '../../assets/images/sticky-sections/waterfalls_1.jpg';
 import { COFFEE_HOMESTAY, FOOD_PRICING, formatUsd } from '../pricing.js';
@@ -42,19 +43,24 @@ export const publishedExperiences = [
     status: 'published',
     title: 'Coffee experience',
     slug: 'coffee',
-    summary: 'With Mgei – seedling to cup at the homestay.',
+    summary: 'Guided seedling-to-cup tour with your Meleji host.',
     priceSummary: experiencePriceSummary(COFFEE_PRICING_TIERS),
     longDescription:
-      'Mgei walks you through coffee at the homestay: how it is grown, harvested, dried, and roasted, ending with your own cup to taste. Allow a relaxed morning or afternoon. Solo guests and couples book separately (two guests = two tickets).',
-    imageSrc: coffeeImg,
-    imageAlt: 'Coffee served in a Meleji cup',
-    landscapeSrc: coffeeImg,
+      'A Meleji tour guide leads you as the guest on a prepared route from planting to harvest, processing, roasting, and brewing. Each stage has its own room with demonstrations ready. You finish with your cup. Allow a relaxed morning or afternoon. One ticket per person on enquiry.',
+    imageSrc: COFFEE_TOUR_HERO[0],
+    imageAlt: 'Guest and guide on the homestay coffee tour',
+    landscapeSrc: COFFEE_TOUR_HERO[1] ?? coffeeImg,
+    gallery: COFFEE_TOUR_HERO.map((src, i) => ({
+      src,
+      alt: i === 0 ? 'Homestay coffee tour welcome' : 'Coffee tour preparation room',
+    })),
     pricingTiers: COFFEE_PRICING_TIERS,
     inclusions: [
-      `${formatUsd(COFFEE_HOMESTAY.perPerson)} per person`,
-      'Single or couple booking',
-      'Hosted at the homestay – timing confirmed on enquiry',
-      'Materuni day trips booked separately under safaris',
+      `${formatUsd(COFFEE_HOMESTAY.perPerson)} per person – one ticket each`,
+      'Meleji tour guide for the full circuit',
+      'Seven staged rooms from cherry to cup',
+      'Tasting at the end of the route',
+      'Materuni waterfall coffee days are booked under safaris',
     ],
     href: '/pages/experiences/coffee/',
     enquiryHref: '/pages/booking/?experience=coffee',
@@ -62,16 +68,17 @@ export const publishedExperiences = [
   {
     id: 'culture',
     status: 'published',
-    title: 'Cultural visits',
+    title: 'Maasai & cultural visits',
     slug: 'culture',
-    summary: 'Pre-arranged host and foundation introductions.',
+    summary: 'Host-arranged Maasai cultural days and respectful community introductions from Arusha.',
     priceSummary: experiencePriceSummary(CULTURE_DETAIL.pricingTiers),
     longDescription:
-      'When appropriate introductions can be made, guests may join visits led by local hosts and approved foundation activities. Every visit is pre-arranged so communities can prepare and safeguarding rules are respected.',
-    imageSrc: culturalTourHero,
-    imageAlt: 'Guided morning at Arusha market with a local host',
-    landscapeSrc: culturalTourInset,
-    cardImagePosition: 'center 35%',
+      'Pre-arranged Maasai cultural days from Arusha: welcome in the boma, songs when hosts invite you, and guided time with families who agreed to receive guests.',
+    imageSrc: MAASAI_CULTURE_HERO_PHOTO.src,
+    imageAlt: MAASAI_CULTURE_HERO_PHOTO.alt,
+    landscapeSrc: MAASAI_TOUR_PHOTOS[1].src,
+    cardImagePosition: MAASAI_CULTURE_IMAGE_POSITION,
+    gallery: MAASAI_TOUR_PHOTOS.map(({ src, alt }) => ({ src, alt })),
     pricingTiers: CULTURE_DETAIL.pricingTiers,
     inclusions: CULTURE_DETAIL.details,
     href: '/pages/experiences/culture/',

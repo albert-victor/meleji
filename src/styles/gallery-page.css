@@ -183,6 +183,12 @@
   transition: transform 0.9s var(--ease-cinematic);
 }
 
+/* Guest / portrait photography – keep faces in frame; crop toward feet if needed */
+.gallery-grid--people-top .gallery-grid__item img,
+.gallery-grid--people-top.gallery-mosaic__tile img {
+  object-position: top center;
+}
+
 @media (hover: hover) {
   .gallery-grid__item[data-reveal].is-visible:hover img {
     transform: scale(1.035);

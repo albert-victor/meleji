@@ -16,7 +16,7 @@ function renderPrimaryLink(item, index) {
   return `
     <li class="site-menu__item" style="--menu-i: ${index}">
       <a
-        class="site-menu__link${current ? ' is-active' : ''}"
+        class="site-menu__link${current ? ' is-active' : ''}${item.accent ? ' site-menu__link--accent' : ''}"
         href="${item.href}"
         data-menu-link
         ${current ? 'aria-current="page"' : ''}

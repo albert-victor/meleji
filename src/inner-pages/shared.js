@@ -40,13 +40,20 @@ export function mountInner(html) {
   import('../scripts/accommodation-cards.js').then((m) => m.initAccommodationCards(root));
 }
 
-export function renderGallery(items) {
+/**
+ * @param {{ src: string, alt: string, featured?: boolean }[]} items
+ * @param {{ featuredCount?: number }} [options]
+ */
+export function renderGallery(items, options = {}) {
+  const featuredCount = options.featuredCount ?? items.filter((i) => i.featured).length;
+  const compact = options.compact ? ' gallery-grid--compact' : '';
+  const extra = options.galleryClass ? ` ${options.galleryClass}` : '';
   return `
-    <div class="gallery-grid">
+    <div class="gallery-grid${featuredCount ? ' gallery-grid--featured' : ''}${compact}${extra}">
       ${items
         .map(
           (item, index) => `
-        <figure class="gallery-grid__item meleji-card-photo" data-reveal style="--reveal-delay: ${index % 9}">
+        <figure class="gallery-grid__item meleji-card-photo${index < featuredCount || item.featured ? ' gallery-grid__item--featured' : ''}" data-reveal style="--reveal-delay: ${index % 9}">
           <img src="${item.src}" alt="${escapeHtml(item.alt)}" loading="lazy" decoding="async" width="640" height="480" />
           ${CARD_PHOTO_SHADE}
         </figure>`,

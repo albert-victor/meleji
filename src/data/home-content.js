@@ -51,7 +51,7 @@ export const experienceTeasers = [
     note: 'From farm to cup – schedule on enquiry',
   },
   {
-    title: 'Cultural visits',
+    title: 'Maasai & cultural visits',
     icon: 'fa-people-group',
     href: '/pages/experiences/',
     note: 'Community-led activities where available',

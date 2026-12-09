@@ -33,11 +33,11 @@ const standardRoomCards = [
     services: [
       { icon: 'fa-bed', label: 'Single bed' },
       { icon: 'fa-shower', label: 'Bathroom on enquiry' },
-      { icon: 'fa-wifi', label: 'Guest Wi‑Fi' },
-      { icon: 'fa-mug-hot', label: 'Meals on request' },
+      { icon: 'fa-wifi', label: 'Wi‑Fi included' },
+      { icon: 'fa-mug-saucer', label: 'Breakfast included' },
+      { icon: 'fa-utensils', label: 'Lunch & dinner on request' },
     ],
-    href: '/pages/accommodation/shared-rooms/',
-    bookingHref: '/pages/booking/?room=standard-guest-room&occupancy=single',
+    bookingHref: '/pages/booking/?room=standard-guest-room&occupancy=single#bookingForm',
   },
   {
     id: 'standard-double',
@@ -58,11 +58,11 @@ const standardRoomCards = [
     services: [
       { icon: 'fa-bed', label: 'Double bed' },
       { icon: 'fa-heart', label: 'Couples welcome' },
-      { icon: 'fa-wifi', label: 'Guest Wi‑Fi' },
-      { icon: 'fa-mug-hot', label: 'Meals on request' },
+      { icon: 'fa-wifi', label: 'Wi‑Fi included' },
+      { icon: 'fa-mug-saucer', label: 'Breakfast included' },
+      { icon: 'fa-utensils', label: 'Lunch & dinner on request' },
     ],
-    href: '/pages/accommodation/shared-rooms/',
-    bookingHref: '/pages/booking/?room=standard-double-room&occupancy=double',
+    bookingHref: '/pages/booking/?room=standard-double-room&occupancy=double#bookingForm',
   },
   {
     id: 'standard-private',
@@ -82,11 +82,11 @@ const standardRoomCards = [
     services: [
       { icon: 'fa-bed', label: 'Private sleeping area' },
       { icon: 'fa-door-closed', label: 'More privacy' },
-      { icon: 'fa-wifi', label: 'Guest Wi‑Fi' },
-      { icon: 'fa-mug-hot', label: 'Meals on request' },
+      { icon: 'fa-wifi', label: 'Wi‑Fi included' },
+      { icon: 'fa-mug-saucer', label: 'Breakfast included' },
+      { icon: 'fa-utensils', label: 'Lunch & dinner on request' },
     ],
-    href: '/pages/accommodation/deluxe-rooms/',
-    bookingHref: '/pages/booking/?room=standard-private-room&occupancy=double',
+    bookingHref: '/pages/booking/?room=standard-private-room&occupancy=double#bookingForm',
   },
 ];
 

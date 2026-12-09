@@ -330,6 +330,18 @@
   color: var(--color-brand-terracotta);
 }
 
+.calendar-field__chevron {
+  display: none;
+  flex-shrink: 0;
+  margin-left: auto;
+  font-size: 0.65rem;
+  color: var(--color-neutral-600);
+}
+
+.form-field--calendar-compact .calendar-field__chevron {
+  display: block;
+}
+
 .calendar-popover {
   position: absolute;
   z-index: var(--z-dropdown, 60);

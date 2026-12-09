@@ -1,6 +1,11 @@
 import { escapeHtml } from '../../utils/html.js';
+import { buildBookingHref } from '../../utils/booking-routes.js';
 import { scrollRevealAttrs } from '../../utils/reveal-attrs.js';
+import { renderButton } from '../button.js';
 import { CARD_PHOTO_SHADE } from './shared.js';
+
+/** Only these layouts have dedicated accommodation detail pages. */
+const ACCOMMODATION_DETAIL_SLUGS = new Set(['shared-rooms', 'deluxe-rooms']);
 
 /**
  * @param {import('../../data/types.js').AccommodationItem} item
@@ -16,7 +21,8 @@ function renderStayStars(count = 5) {
  */
 function renderStayServices(services = []) {
   if (!services.length) return '';
-  return `<ul class="stay-card__services">${services
+  const picks = services.slice(0, 4);
+  return `<ul class="stay-card__services">${picks
     .map(
       (service) => `
       <li class="stay-card__service">
@@ -46,9 +52,28 @@ export function renderAccommodationCard(item, options = {}) {
     ? `<span class="stay-card__avail">${escapeHtml(item.availabilityBadge)}</span>`
     : '';
 
+  const bookHref =
+    item.bookingHref ??
+    buildBookingHref({
+      room: item.slug,
+      occupancy:
+        item.slug === 'deluxe-rooms' ||
+        item.slug === 'standard-double-room' ||
+        item.slug === 'standard-private-room'
+          ? 'double'
+          : 'single',
+    });
+
+  const showRoomDetails = ACCOMMODATION_DETAIL_SLUGS.has(item.slug) && item.href;
+  const detailsLink = showRoomDetails
+    ? `<a class="stay-card__details-link" href="${escapeHtml(item.href)}">Room details</a>`
+    : '';
+  const actionsClass = showRoomDetails
+    ? 'stay-card__actions m-card__actions m-card__actions--compact'
+    : 'stay-card__actions stay-card__actions--book-only m-card__actions m-card__actions--compact';
+
   return `
     <article class="stay-card stay-card--luxury m-card m-card--accommodation${extra}" ${scrollRevealAttrs(options)}>
-      <a class="stay-card__surface" href="${escapeHtml(item.bookingHref ?? item.href)}" aria-label="Book ${escapeHtml(item.title)}"></a>
       <div class="stay-card__media m-card__media m-card__media--wide m-card__media--room-photo meleji-card-photo" data-collage>
         <img
           class="stay-card__hero"
@@ -77,7 +102,16 @@ export function renderAccommodationCard(item, options = {}) {
         ${renderStayServices(item.services)}
         ${item.occupancy ? `<p class="stay-card__meta m-card__meta">${escapeHtml(item.occupancy)}</p>` : ''}
         ${priceSub}
-        <span class="stay-card__cta">Book room <span aria-hidden="true">→</span></span>
+        <div class="${actionsClass}">
+          ${renderButton({
+            label: 'Book now',
+            href: bookHref,
+            variant: 'primary',
+            size: 'sm',
+            className: 'stay-card__book-btn',
+          })}
+          ${detailsLink}
+        </div>
       </div>
     </article>`;
 }

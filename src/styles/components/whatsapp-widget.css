@@ -1,0 +1,534 @@
+/* Plan with Kelvin – reference-style bar + chat panel */
+
+.wa-widget {
+  --wa-green: #25d366;
+  --wa-green-deep: #1faa52;
+  --wa-head: linear-gradient(135deg, #3d4a38 0%, #252e22 52%, #1a2018 100%);
+  --wa-panel-width: min(21.75rem, calc(100vw - 1.5rem));
+
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right, 0px));
+  bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+  z-index: 110;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.65rem;
+  pointer-events: none;
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.35s var(--ease-out),
+    transform 0.35s var(--ease-out),
+    visibility 0.35s;
+}
+
+.wa-widget.is-concealed {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(0.5rem);
+  pointer-events: none !important;
+}
+
+.wa-widget.is-concealed .wa-widget__launcher,
+.wa-widget.is-concealed .wa-widget__launcher .fa-whatsapp {
+  animation-play-state: paused;
+}
+
+.wa-widget__launcher,
+.wa-widget__panel {
+  pointer-events: auto;
+}
+
+.wa-widget:not(.is-open) .wa-widget__launcher {
+  animation: wa-launcher-float 6.5s ease-in-out infinite;
+}
+
+.wa-widget__launcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.15rem;
+  padding: 0.3rem 0.7rem 0.3rem 0.55rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--wa-green);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: none;
+  will-change: transform;
+  transition: background-color 0.25s var(--ease-out);
+}
+
+@keyframes wa-launcher-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(0, -0.35rem, 0);
+  }
+}
+
+.wa-widget__launcher .fa-whatsapp {
+  font-size: 1.05rem;
+  line-height: 1;
+  transform-origin: center;
+  transition: transform 0.25s var(--ease-out);
+}
+
+.wa-widget:not(.is-open) .wa-widget__launcher .fa-whatsapp {
+  animation: wa-icon-alive 3.2s ease-in-out infinite;
+}
+
+@keyframes wa-icon-alive {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+
+  35% {
+    transform: scale(1.06) rotate(-5deg);
+  }
+
+  70% {
+    transform: scale(1.04) rotate(4deg);
+  }
+}
+
+@media (hover: hover) {
+  .wa-widget__launcher:hover {
+    background: var(--wa-green-deep);
+    animation-play-state: paused;
+  }
+
+  .wa-widget__launcher:hover .fa-whatsapp {
+    animation: none;
+    transform: scale(1.08) rotate(-8deg);
+  }
+}
+
+.wa-widget__launcher:active {
+  animation-play-state: paused;
+  transform: translate3d(0, 0, 0) scale(0.96);
+}
+
+.wa-widget__launcher:active .fa-whatsapp {
+  animation: none;
+}
+
+.wa-widget__launcher:focus-visible {
+  outline: 2px solid var(--color-brand-gold);
+  outline-offset: 3px;
+}
+
+.wa-widget.is-open .wa-widget__launcher {
+  display: none;
+}
+
+.wa-widget__panel {
+  width: var(--wa-panel-width);
+  border-radius: 1.1rem;
+  overflow: hidden;
+  background: #ebe6de;
+  box-shadow: none;
+  border: 1px solid rgb(44 36 28 / 0.1);
+  transform-origin: bottom right;
+  opacity: 0;
+  transform: translateY(0.45rem) scale(0.97);
+  pointer-events: none;
+}
+
+.wa-widget.is-open .wa-widget__panel {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+  animation: wa-panel-in 0.38s var(--ease-out) forwards;
+}
+
+.wa-widget.is-closing .wa-widget__panel {
+  animation: wa-panel-out 0.28s var(--ease-out) forwards;
+}
+
+@keyframes wa-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.45rem) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes wa-panel-out {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(0.35rem) scale(0.98);
+  }
+}
+
+.wa-widget__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.9rem 0.95rem 0.8rem;
+  background: var(--wa-head);
+  color: #f8f4ec;
+}
+
+.wa-widget__identity {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.wa-widget__avatar {
+  flex-shrink: 0;
+  width: 2.85rem;
+  height: 2.85rem;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 20%;
+  border: 2px solid rgb(255 255 255 / 0.28);
+  transition: transform 0.35s var(--ease-out);
+}
+
+.wa-widget.is-open .wa-widget__avatar {
+  animation: wa-avatar-pop 0.45s var(--ease-out) 0.12s both;
+}
+
+@keyframes wa-avatar-pop {
+  from {
+    transform: scale(0.88);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+.wa-widget__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #fff9f0;
+}
+
+.wa-widget__status {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0.18rem 0 0;
+  font-size: var(--text-xs);
+  color: rgb(248 244 236 / 0.8);
+}
+
+.wa-widget__status-dot {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: #6ee7a0;
+}
+
+.wa-widget.is-open .wa-widget__status-dot {
+  animation: wa-status-pulse 2s ease-in-out infinite;
+}
+
+@keyframes wa-status-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.65;
+    transform: scale(0.92);
+  }
+}
+
+.wa-widget__close {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.12);
+  color: #fff;
+  cursor: pointer;
+  transition:
+    background-color 0.2s var(--ease-out),
+    transform 0.2s var(--ease-out);
+}
+
+@media (hover: hover) {
+  .wa-widget__close:hover {
+    background: rgb(255 255 255 / 0.22);
+    transform: rotate(90deg);
+  }
+}
+
+.wa-widget__close:active {
+  transform: scale(0.92);
+}
+
+.wa-widget__close:focus-visible {
+  outline: 2px solid var(--color-brand-gold);
+  outline-offset: 2px;
+}
+
+.wa-widget__body {
+  padding: 0.7rem 0.95rem 0.55rem;
+  background: linear-gradient(180deg, #e3ddd3 0%, #ebe6de 100%);
+}
+
+.wa-widget__day {
+  margin: 0 0 0.55rem;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--color-brand-taupe);
+}
+
+.wa-widget__thread {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.wa-widget__typing {
+  display: none;
+  align-self: flex-start;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 0.55rem 0.65rem;
+  border-radius: 0.6rem;
+  background: #fff;
+  border: 1px solid rgb(44 36 28 / 0.08);
+}
+
+.wa-widget.is-chat-play .wa-widget__typing {
+  display: inline-flex;
+  animation: wa-typing-fade 0.55s var(--ease-out) 0.85s forwards;
+}
+
+.wa-widget__typing-dot {
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: 50%;
+  background: var(--color-neutral-400);
+  animation: wa-typing-bounce 0.9s ease-in-out infinite;
+}
+
+.wa-widget__typing-dot:nth-child(2) {
+  animation-delay: 0.12s;
+}
+
+.wa-widget__typing-dot:nth-child(3) {
+  animation-delay: 0.24s;
+}
+
+@keyframes wa-typing-bounce {
+  0%,
+  70%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+
+  35% {
+    transform: translateY(-0.2rem);
+    opacity: 1;
+  }
+}
+
+@keyframes wa-typing-fade {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    height: 0;
+    padding: 0;
+    margin: 0;
+    border-width: 0;
+    overflow: hidden;
+  }
+}
+
+.wa-widget__bubble {
+  padding: 0.6rem 0.7rem;
+  border-radius: 0.6rem;
+  background: #fff;
+  border: 1px solid rgb(44 36 28 / 0.08);
+  box-shadow: none;
+  opacity: 0;
+  transform: translateY(0.35rem);
+}
+
+.wa-widget.is-chat-play .wa-widget__bubble:nth-of-type(2) {
+  animation: wa-bubble-in 0.42s var(--ease-out) 0.95s forwards;
+}
+
+.wa-widget.is-chat-play .wa-widget__bubble:nth-of-type(3) {
+  animation: wa-bubble-in 0.42s var(--ease-out) 1.28s forwards;
+}
+
+.wa-widget.is-chat-play .wa-widget__foot {
+  animation: wa-foot-in 0.4s var(--ease-out) 1.55s both;
+}
+
+@keyframes wa-bubble-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.35rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes wa-foot-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.25rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.wa-widget__bubble p {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 400;
+  line-height: 1.42;
+  color: var(--color-text);
+}
+
+.wa-widget__body,
+.wa-widget__foot {
+  font-weight: 400;
+}
+
+.wa-widget__foot {
+  padding: 0.55rem 0.95rem 0.85rem;
+  background: #ebe6de;
+  opacity: 0;
+}
+
+.wa-widget.is-chat-play .wa-widget__foot,
+.wa-widget.is-open:not(.is-chat-play) .wa-widget__foot {
+  opacity: 1;
+}
+
+.wa-widget__continue {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  width: 100%;
+  min-height: 2.65rem;
+  padding: 0.55rem 0.85rem;
+  border-radius: 999px;
+  background: var(--wa-green);
+  color: #fff;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  text-decoration: none;
+  box-shadow: none;
+  transition:
+    background-color 0.2s var(--ease-out),
+    transform 0.2s var(--ease-out);
+}
+
+.wa-widget__continue .fa-whatsapp {
+  font-size: 1.2rem;
+}
+
+.wa-widget__continue-icon {
+  font-size: 0.8rem;
+  opacity: 0.9;
+}
+
+@media (hover: hover) {
+  .wa-widget__continue:hover {
+    background: var(--wa-green-deep);
+    transform: translateY(-1px);
+  }
+
+  .wa-widget__continue:hover .wa-widget__continue-icon {
+    transform: translate(0.1rem, -0.1rem);
+  }
+}
+
+.wa-widget__continue:active {
+  transform: scale(0.98);
+}
+
+.wa-widget__continue-icon {
+  transition: transform 0.2s var(--ease-out);
+}
+
+.wa-widget__continue:focus-visible {
+  outline: 2px solid var(--color-brand-charcoal);
+  outline-offset: 3px;
+}
+
+body.is-menu-open .wa-widget {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wa-widget,
+  .wa-widget__panel,
+  .wa-widget__launcher,
+  .wa-widget__bubble,
+  .wa-widget__foot,
+  .wa-widget__typing,
+  .wa-widget__avatar,
+  .wa-widget__status-dot {
+    animation: none !important;
+    transition: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .wa-widget__typing {
+    display: none !important;
+  }
+
+  .wa-widget__bubble,
+  .wa-widget__foot {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .wa-widget.is-open .wa-widget__panel {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+}

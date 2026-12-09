@@ -1,5 +1,6 @@
 /**
- * Homestay room choices for booking + contact stay forms (aligned with accommodation cards).
+ * Homestay room choices for booking + contact stay forms.
+ * Matches the main room cards on `/pages/accommodation/` (`accommodationRoomCards`).
  */
 import { STAY_PRICING } from './pricing.js';
 import { accommodationRoomCards } from './published/accommodation-catalog.js';
@@ -131,5 +132,11 @@ export function stayPrefillFromSearchParams(params) {
     const option = getBookingRoomOption(resolved);
     if (option?.defaultOccupancy) prefill.occupancy = option.defaultOccupancy;
   }
+  const arrival = params.get('arrival');
+  if (arrival) prefill.arrival = arrival;
+  const departure = params.get('departure');
+  if (departure) prefill.departure = departure;
+  const guests = params.get('guests');
+  if (guests) prefill.guests = guests;
   return prefill;
 }
