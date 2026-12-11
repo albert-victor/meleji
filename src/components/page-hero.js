@@ -48,12 +48,18 @@ export function renderPageHero(props) {
   const eyebrow = props.eyebrow
     ? `<p class="page-hero__eyebrow">${escapeHtml(props.eyebrow)}</p>`
     : '';
-  const lead = props.lead
+  /** Cinematic landing heroes: title + one primary CTA (no subdetail paragraph). */
+  const isCinematicLanding = variant !== 'room' && variant !== 'foundation';
+  const showLead = Boolean(props.lead) && !isCinematicLanding;
+  const lead = showLead
     ? `<p class="page-hero__lead">${escapeHtml(clampHeroLead(props.lead))}</p>`
     : '';
+  const actionItems = isCinematicLanding
+    ? (props.actions ?? []).slice(0, 1)
+    : (props.actions ?? []);
 
-  const actions = props.actions?.length
-    ? `<div class="page-hero__actions">${props.actions
+  const actions = actionItems.length
+    ? `<div class="page-hero__actions">${actionItems
         .map((action) =>
           renderButton({
             label: action.label,

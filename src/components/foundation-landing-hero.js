@@ -31,12 +31,13 @@ export function renderFoundationLandingHero(props) {
   const eyebrow = props.eyebrow
     ? `<p class="foundation-landing-hero__eyebrow">${escapeHtml(props.eyebrow)}</p>`
     : '';
-  const lead = props.lead
-    ? `<p class="foundation-landing-hero__lead">${escapeHtml(props.lead)}</p>`
-    : '';
+  /* Landing hero: title + actions only (lead copy lives in page sections below). */
+  const lead = '';
 
-  const actions = props.actions?.length
-    ? `<div class="foundation-landing-hero__actions">${props.actions
+  const actionItems = (props.actions ?? []).slice(0, 1);
+
+  const actions = actionItems.length
+    ? `<div class="foundation-landing-hero__actions">${actionItems
         .map((action) =>
           renderButton({
             label: action.label,

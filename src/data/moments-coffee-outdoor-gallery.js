@@ -14,7 +14,6 @@ import field4 from '../assets/images/safari-activities/FIELD4.jpg';
 import coffee8 from '../assets/images/moments/coffee-8.jpg';
 import cofee09 from '../assets/images/moments/cofee-09.jpg';
 import moments9 from '../assets/images/moments/moments9.jpg';
-import safariCars from '../assets/images/moments/safari-cars.jpg';
 
 /** @type {{ src: string, alt: string }[]} */
 export const MOMENTS_COFFEE_EXP_PHOTOS = [
@@ -34,12 +33,11 @@ export const MOMENTS_FIELD_PHOTOS = [
   { src: field4, alt: 'Outdoor time on a field route from the homestay' },
 ];
 
-/** Recent moments – coffee outings, team days, and safari departures. */
+/** Recent moments – coffee outings and guest days (vehicles live in the Transport band). */
 export const MOMENTS_RECENT_GALLERY = [
   { src: coffee8, alt: 'Coffee tour tasting with Meleji hosts' },
   { src: cofee09, alt: 'Coffee experience afternoon with guests' },
   { src: moments9, alt: 'Guests on a Meleji day out from Arusha' },
-  { src: safariCars, alt: 'Safari vehicles ready for a northern route' },
 ];
 
 /** Gallery tiles (coffee exp + field + recent) for the site gallery and coffee experience page. */

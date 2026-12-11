@@ -6,6 +6,11 @@ import { HADZABE_TOUR_PHOTOS } from './hadzabe-tour-images.js';
 import { CAR_RENTAL_GALLERY } from './car-rental-gallery.js';
 import { uniqueGalleryTiles } from './gallery-utils.js';
 import { MOMENTS_COFFEE_AND_FIELD_TILES } from './moments-coffee-outdoor-gallery.js';
+import {
+  MOMENTS_ARCHIVE_GALLERY,
+  MOMENTS_FOUNDATION_GALLERY,
+  MOMENTS_LANDSCAPE_GALLERY,
+} from './moments-archive-gallery.js';
 import { COFFEE_TOUR_PHOTOS } from './coffee-tour-images.js';
 import { OUR_TEAM_GALLERY } from './team-gallery.js';
 
@@ -38,13 +43,17 @@ export const GALLERY_SECTIONS = [
         alt: photo.alt,
         slot: 'a',
       })),
+      ...MOMENTS_ARCHIVE_GALLERY.map((photo) => ({
+        src: photo.src,
+        alt: photo.alt,
+        slot: 'a',
+      })),
       ...COFFEE_TOUR_PHOTOS.map((photo) => ({
         src: photo.src,
         alt: photo.alt,
         slot: 'a',
       })),
       { src: HOME_IMAGES.expFood, alt: 'Guests sharing a Swahili meal' },
-      { src: HOME_IMAGES.actCoffee3, alt: 'Coffee preparation with hosts' },
       { src: HOME_IMAGES.actSwahili1, alt: 'Swahili food class in the kitchen' },
       { src: HOME_IMAGES.actSwahili2, alt: 'Cooking with local hosts' },
       { src: HOME_IMAGES.actSwahili3, alt: 'Swahili food experience' },
@@ -113,13 +122,18 @@ export const GALLERY_SECTIONS = [
     title: 'Meleji Children Foundation',
     lead: 'Care, learning, and community moments – from the Meleji Foundation archive.',
     layout: 'grid',
-    tiles: uniqueGalleryTiles(
-      FOUNDATION_GALLERY.map((photo) => ({
+    tiles: uniqueGalleryTiles([
+      ...FOUNDATION_GALLERY.map((photo) => ({
         src: photo.src,
         alt: photo.alt,
         slot: 'a',
       })),
-    ),
+      ...MOMENTS_FOUNDATION_GALLERY.map((photo) => ({
+        src: photo.src,
+        alt: photo.alt,
+        slot: 'a',
+      })),
+    ]),
   },
   {
     eyebrow: 'Safaris & landscapes',
@@ -128,8 +142,10 @@ export const GALLERY_SECTIONS = [
     layout: 'grid',
     tiles: uniqueGalleryTiles([
       { src: HOME_IMAGES.landscape, alt: 'Lake and mountain view near Arusha' },
+      { src: HOME_IMAGES.momentLake, alt: 'Lake Duluti near Arusha' },
       { src: HOME_IMAGES.storyKilimanjaro, alt: 'Mount Kilimanjaro scenery' },
       { src: HOME_IMAGES.waterfall, alt: 'Waterfall near Arusha' },
+      { src: HOME_IMAGES.momentFalls, alt: 'Waterfall day near Arusha' },
       { src: HOME_IMAGES.actMigration1, alt: 'Great Migration wildlife scene' },
       { src: HOME_IMAGES.actMigration2, alt: 'Migration route landscape' },
       { src: HOME_IMAGES.actMigration3, alt: 'Savannah wildlife' },
@@ -137,8 +153,10 @@ export const GALLERY_SECTIONS = [
       { src: HOME_IMAGES.actBalloon2, alt: 'Balloon over the plains' },
       { src: HOME_IMAGES.actGame1, alt: 'Wildlife on a game drive' },
       { src: HOME_IMAGES.actGame2, alt: 'Game drive landscape' },
-      { src: HOME_IMAGES.momentFalls, alt: 'Waterfall day trip' },
-      { src: HOME_IMAGES.momentLake, alt: 'Time by the lake' },
+      ...MOMENTS_LANDSCAPE_GALLERY.map((photo) => ({
+        src: photo.src,
+        alt: photo.alt,
+      })),
     ].filter((t) => t.src)),
   },
 ];
