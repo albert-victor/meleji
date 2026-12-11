@@ -38,13 +38,13 @@ function collectPageInputs() {
 }
 
 const MELEJI_ENTRY_SHELL = `<div id="site-entry" class="site-entry" hidden aria-hidden="true">
-  <div class="site-entry__cream"></div>
+  <div class="site-entry__cream site-entry__cream--lift-edge"></div>
   <div class="site-entry__stack">
     <div class="site-entry__logo-wrap"><img class="site-entry__logo" src="/brand/meleji-entry-logo.png" alt="" width="512" height="512" decoding="async" fetchpriority="high" loading="eager" /></div>
     <div class="site-entry__dots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
   </div>
 </div>
-<script id="meleji-entry-arm">(function(){var h=document.documentElement;if(!h.classList.contains('meleji-entry-pending'))return;if(document.body&&document.body.classList.contains('page--loading-preview')){h.classList.remove('meleji-entry-pending');return;}var e=document.getElementById('site-entry');if(!e)return;e.hidden=false;e.removeAttribute('aria-hidden');e.classList.add('is-active');if(window.__melejiEntryShownAt==null)window.__melejiEntryShownAt=performance.now();})();</script>`;
+<script id="meleji-entry-arm">(function(){var h=document.documentElement;if(!h.classList.contains('meleji-entry-pending'))return;if(document.body&&(document.body.classList.contains('page--loading-preview')||document.body.classList.contains('page--entry-exit-preview'))){h.classList.remove('meleji-entry-pending');return;}var e=document.getElementById('site-entry');if(!e)return;e.hidden=false;e.removeAttribute('aria-hidden');e.classList.add('is-active');if(window.__melejiEntryShownAt==null)window.__melejiEntryShownAt=performance.now();})();</script>`;
 
 const MELEJI_ENTRY_CRITICAL = `
 html.meleji-entry-pending{min-height:100%;background:#faf6f0}

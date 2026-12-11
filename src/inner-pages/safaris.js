@@ -40,6 +40,66 @@ import { renderEditorialSplit } from '../components/editorial-split.js';
 import { mountInner, draftBanner, renderGallery, renderAmenityList, renderItineraryTimeline } from './shared.js';
 import { renderMissingContent } from './not-found.js';
 
+const PREVIEW_PACKAGE_SLUGS = [
+  '5-days-tarangire-serengeti-ngorongoro-lake-manyara-safari',
+  '3-days-to-ngorongoro-crater-tarangire-lake-manyara-national-parks',
+  '3-days-safari-to-serengeti-and-ngorongoro-crater',
+  '4-days-to-serengeti-national-park-and-ngorongoro-crater',
+  'day-trip-to-tarangire-national-park',
+  'day-trip-to-materuni-waterfalls-and-coffee-tour',
+];
+
+const PREVIEW_ACTIVITY_SLUGS = [
+  'coffee',
+  'game-drives',
+  'great-migration',
+  'city-tours',
+  'hadzabe-tours',
+  'waterfalls',
+];
+
+const PREVIEW_DESTINATION_SLUGS = [
+  'serengeti-national-park',
+  'ngorongoro-crater',
+  'tarangire-national-park',
+  'lake-manyara-national-park',
+  'mount-kilimanjaro-national-park',
+  'arusha-national-park',
+];
+
+/** @template {{ slug: string }} T */
+function pickBySlugs(list, slugs) {
+  return slugs.map((slug) => list.find((item) => item.slug === slug)).filter(Boolean);
+}
+
+/** @template {{ slug: string }} T */
+function fillPreview(list, all, limit) {
+  const used = new Set(list.map((item) => item.slug));
+  const out = [...list];
+  for (const item of all) {
+    if (out.length >= limit) break;
+    if (!used.has(item.slug)) {
+      out.push(item);
+      used.add(item.slug);
+    }
+  }
+  return out.slice(0, limit);
+}
+
+function renderSafarisPreviewSection({ title, href, linkLabel, gridHtml, band = false }) {
+  const bandClass = band ? ' inner-section--band' : '';
+  return `
+    <section class="inner-section inner-section--safaris-preview${bandClass}">
+      <div class="container">
+        <div class="section-heading-row section-heading-row--compact">
+          <h2 class="section-head__title">${escapeHtml(title)}</h2>
+          <a class="text-link" href="${escapeHtml(href)}">${escapeHtml(linkLabel)} <span aria-hidden="true">→</span></a>
+        </div>
+        ${gridHtml}
+      </div>
+    </section>`;
+}
+
 /** @param {string[]} activityLabels */
 function activityLabelHrefs(activityLabels) {
   /** @type {Record<string, string>} */
@@ -54,9 +114,44 @@ function activityLabelHrefs(activityLabels) {
 }
 
 export function renderSafarisOverview() {
+  const packagePreview = fillPreview(
+    pickBySlugs(liveSafariPackages, PREVIEW_PACKAGE_SLUGS),
+    liveSafariPackages,
+    6,
+  );
+  const activityPreview = fillPreview(
+    pickBySlugs(liveSafariActivities, PREVIEW_ACTIVITY_SLUGS),
+    liveSafariActivities,
+    6,
+  );
+  const destinationPreview = fillPreview(
+    pickBySlugs(liveDestinations, PREVIEW_DESTINATION_SLUGS),
+    liveDestinations,
+    6,
+  );
+
+  const packageGrid =
+    packagePreview.length > 0
+      ? renderCardGrid(packagePreview, renderSafariPackageCard, {
+          columns: 3,
+          ariaLabel: 'Safari packages',
+        })
+      : renderCardGrid([{ id: 'pending' }], () => renderSafariPackagesPendingCard(), {
+          columns: 3,
+          ariaLabel: 'Safari packages status',
+        });
+
+  const activityGrid =
+    activityPreview.length > 0
+      ? renderCardGrid(activityPreview, renderSafariActivityCard, {
+          columns: 3,
+          ariaLabel: 'Safari tours and activities',
+        })
+      : `<p class="text-muted">City tours, coffee routes, game drives, and cultural days – ask the team what fits your dates.</p>`;
+
   const destinationGrid =
-    liveDestinations.length > 0
-      ? renderCardGrid(liveDestinations, renderDestinationCard, {
+    destinationPreview.length > 0
+      ? renderCardGrid(destinationPreview, renderDestinationCard, {
           columns: 3,
           ariaLabel: 'Safari destinations',
         })
@@ -80,38 +175,25 @@ export function renderSafarisOverview() {
           { label: 'Contact', href: '/pages/contact/', variant: 'secondary' },
         ],
       })}
-      <section class="inner-section container">
-        <div class="link-grid link-grid--2">
-          <a class="link-tile" href="/pages/safaris/destinations/">
-            <h2 class="link-tile__title">Destinations</h2>
-            <p class="link-tile__text">Regional context and geography.</p>
-          </a>
-          <a class="link-tile" href="/pages/safaris/packages/">
-            <h2 class="link-tile__title">Safari packages</h2>
-            <p class="link-tile__text">City, market, and wildlife itineraries – pricing on request.</p>
-          </a>
-          <a class="link-tile" href="/pages/safaris/activities/">
-            <h2 class="link-tile__title">Safari activities</h2>
-            <p class="link-tile__text">City tours, markets, coffee, migration, Hadzabe, and more.</p>
-          </a>
-          <a class="link-tile" href="/pages/safaris/custom/">
-            <h2 class="link-tile__title">Tailor-made safari</h2>
-            <p class="link-tile__text">Dates, parks, and pace to suit you.</p>
-          </a>
-        </div>
-      </section>
-      <section class="inner-section inner-section--band">
-        <div class="container landscape-stack">
-          <figure class="landscape-stack__figure">
-            <img src="${CINEMATIC_HERO_IMAGES.safaris.src}" alt="${escapeHtml(CINEMATIC_HERO_IMAGES.safaris.alt)}" width="1600" height="686" loading="lazy" decoding="async" />
-          </figure>
-          <div>
-            <h2>How planning works</h2>
-            <p class="text-muted">You share timing, comfort level, and must-see places. The team proposes a practical outline and connects you with drivers and camps .</p>
-          </div>
-          ${destinationGrid}
-        </div>
-      </section>
+      ${renderSafarisPreviewSection({
+        title: 'Safari packages',
+        href: '/pages/safaris/packages/',
+        linkLabel: 'All packages',
+        gridHtml: packageGrid,
+      })}
+      ${renderSafarisPreviewSection({
+        title: 'Tours & activities',
+        href: '/pages/safaris/activities/',
+        linkLabel: 'All tours & activities',
+        gridHtml: activityGrid,
+        band: true,
+      })}
+      ${renderSafarisPreviewSection({
+        title: 'Destinations',
+        href: '/pages/safaris/destinations/',
+        linkLabel: 'All destinations',
+        gridHtml: destinationGrid,
+      })}
       ${renderCtaBand({
         title: 'Start a safari conversation',
         text: 'No obligation – outline your trip and the team will respond with options.',

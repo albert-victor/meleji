@@ -35,3 +35,29 @@
 .section-head--center .section-head__desc {
   text-align: center;
 }
+
+.section-heading-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+  max-width: none;
+}
+
+.section-heading-row--compact {
+  align-items: center;
+  margin-bottom: var(--space-4);
+}
+
+.inner-section--safaris-preview:first-of-type {
+  padding-top: clamp(1.5rem, 4vw, 2.25rem);
+}
+
+@media (max-width: 599px) {
+  .section-heading-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+}

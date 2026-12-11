@@ -41,10 +41,14 @@
 }
 
 .wa-widget:not(.is-open) .wa-widget__launcher {
-  animation: wa-launcher-float 6.5s ease-in-out infinite;
+  animation:
+    wa-launcher-float 5.5s ease-in-out infinite,
+    wa-launcher-glow 2.8s ease-in-out infinite;
 }
 
 .wa-widget__launcher {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
@@ -52,72 +56,127 @@
   padding: 0.3rem 0.7rem 0.3rem 0.55rem;
   border: 0;
   border-radius: 999px;
-  background: var(--wa-green);
+  background: linear-gradient(128deg, #34dd78 0%, #1faa52 48%, #178f47 100%);
+  background-size: 140% 100%;
+  background-position: 0% 50%;
   color: #fff;
   font-size: 0.75rem;
   font-weight: 500;
   cursor: pointer;
   box-shadow: none;
-  will-change: transform;
-  transition: background-color 0.25s var(--ease-out);
+  will-change: transform, filter;
+  transition:
+    transform 0.28s var(--ease-out),
+    filter 0.28s var(--ease-out),
+    background-position 0.45s var(--ease-out);
+}
+
+.wa-widget__launcher::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    105deg,
+    transparent 36%,
+    rgb(255 255 255 / 0.28) 50%,
+    transparent 64%
+  );
+  transform: translate3d(-130%, 0, 0);
+  transition: transform 0.55s var(--ease-out);
+  pointer-events: none;
+}
+
+@keyframes wa-launcher-glow {
+  0%,
+  100% {
+    filter: brightness(1) saturate(1);
+  }
+
+  50% {
+    filter: brightness(1.08) saturate(1.04);
+  }
 }
 
 @keyframes wa-launcher-float {
   0%,
   100% {
-    transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0) scale(1);
   }
 
   50% {
-    transform: translate3d(0, -0.35rem, 0);
+    transform: translate3d(0, -0.32rem, 0) scale(1.02);
   }
 }
 
 .wa-widget__launcher .fa-whatsapp {
+  position: relative;
+  z-index: 1;
   font-size: 1.05rem;
   line-height: 1;
+  color: inherit;
+  opacity: 0.98;
   transform-origin: center;
-  transition: transform 0.25s var(--ease-out);
+  transition: transform 0.28s var(--ease-out);
+}
+
+.wa-widget__launcher > span {
+  position: relative;
+  z-index: 1;
+  transition: transform 0.28s var(--ease-out);
 }
 
 .wa-widget:not(.is-open) .wa-widget__launcher .fa-whatsapp {
-  animation: wa-icon-alive 3.2s ease-in-out infinite;
+  animation: wa-launcher-icon-pulse 2.6s ease-in-out infinite;
 }
 
-@keyframes wa-icon-alive {
+@keyframes wa-launcher-icon-pulse {
   0%,
   100% {
-    transform: scale(1) rotate(0deg);
+    transform: scale(1);
   }
 
-  35% {
-    transform: scale(1.06) rotate(-5deg);
-  }
-
-  70% {
-    transform: scale(1.04) rotate(4deg);
+  50% {
+    transform: scale(1.1);
   }
 }
 
 @media (hover: hover) {
   .wa-widget__launcher:hover {
-    background: var(--wa-green-deep);
-    animation-play-state: paused;
+    animation: none;
+    transform: translate3d(0, -0.35rem, 0) scale(1.05);
+    filter: brightness(1.12) saturate(1.06);
+    background-position: 100% 50%;
+  }
+
+  .wa-widget__launcher:hover::after {
+    transform: translate3d(130%, 0, 0);
   }
 
   .wa-widget__launcher:hover .fa-whatsapp {
     animation: none;
-    transform: scale(1.08) rotate(-8deg);
+    transform: scale(1.14);
+  }
+
+  .wa-widget__launcher:hover > span {
+    transform: translate3d(0.12rem, 0, 0);
   }
 }
 
 .wa-widget__launcher:active {
-  animation-play-state: paused;
-  transform: translate3d(0, 0, 0) scale(0.96);
+  animation: none;
+  transform: translate3d(0, -0.08rem, 0) scale(0.97);
+  filter: brightness(0.96);
+  transition-duration: 0.12s;
 }
 
 .wa-widget__launcher:active .fa-whatsapp {
   animation: none;
+  transform: scale(1.02);
+}
+
+.wa-widget__launcher:active > span {
+  transform: translate3d(0, 0, 0);
 }
 
 .wa-widget__launcher:focus-visible {
@@ -505,6 +564,8 @@ body.is-menu-open .wa-widget {
   .wa-widget,
   .wa-widget__panel,
   .wa-widget__launcher,
+  .wa-widget__launcher .fa-whatsapp,
+  .wa-widget__launcher::after,
   .wa-widget__bubble,
   .wa-widget__foot,
   .wa-widget__typing,

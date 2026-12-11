@@ -1,6 +1,8 @@
 import { renderBreadcrumb } from '../components/breadcrumb.js';
 import { renderPageHero } from '../components/page-hero.js';
 import { renderButton } from '../components/button.js';
+import { escapeHtml } from '../utils/html.js';
+import bookNowBg from '../assets/images/moments/book now page.jpg';
 import { renderEnquiryForm } from '../components/enquiry-form.js';
 import { renderGalleryCollagePage } from '../components/gallery-collage.js';
 import { GALLERY_SECTIONS } from '../data/gallery-sections.js';
@@ -72,11 +74,6 @@ export function renderBooking() {
     : isExperience
       ? 'Book an experience'
       : 'Book your stay';
-  const lead = isRental
-    ? 'Share your dates, vehicle choice, and whether you would like a Meleji driver. We confirm availability and your quote in reply.'
-    : isExperience
-      ? 'Meals and homestay coffee are confirmed with hosts by phone or WhatsApp after you send this form.'
-      : 'Share dates, room type, and single or couple occupancy. Guide rates are on the room pages – final total confirmed in reply.';
 
   const prefill = isRental
     ? rentalPrefillFromSearchParams(params)
@@ -89,6 +86,7 @@ export function renderBooking() {
         heading: title,
         bookingMode: 'rental',
         bookingLayout: true,
+        minimal: true,
         formClass: 'enquiry-form--booking-card',
         prefill,
       })
@@ -100,6 +98,7 @@ export function renderBooking() {
           bookingMode: experienceSlug === 'coffee' ? 'coffee' : experienceSlug === 'swahili-food' ? 'food' : 'experience',
           experienceSlug,
           bookingLayout: true,
+          minimal: true,
           formClass: 'enquiry-form--booking-card',
           prefill,
         })
@@ -109,25 +108,25 @@ export function renderBooking() {
           heading: title,
           bookingMode: 'stay',
           bookingLayout: true,
+          minimal: true,
           formClass: 'enquiry-form--booking-card',
           prefill,
         });
 
   mountInner(`
-    <div class="inner-page inner-page--booking">
-      ${renderBreadcrumb([
-        { label: 'Home', href: '/' },
-        { label: 'Booking enquiry' },
-      ])}
+    <div class="inner-page inner-page--booking" data-booking-glass>
       ${renderPageHero({
-        imageKey: 'booking',
-        eyebrow: 'Enquiry',
+        variant: 'landscape',
+        imageSrc: bookNowBg,
+        imageAlt: 'Meleji Homestays – plan your stay or safari from Arusha',
+        imageObjectPosition: 'center 42%',
         title,
-        lead,
+        className: 'booking-page-hero',
+        scrollCue: false,
       })}
-      <section class="contact-enquiry contact-enquiry--page" aria-labelledby="booking-form-title">
+      <section class="contact-enquiry contact-enquiry--page booking-page__enquiry" aria-label="${escapeHtml(title)} enquiry">
         <div class="container contact-enquiry__layout">
-          <div class="contact-enquiry__stage" id="bookingForm">
+          <div class="contact-enquiry__stage booking-page__form" id="bookingForm">
             ${renderStayDatesSummary(params, isStayBooking)}
             ${bookingForm}
           </div>

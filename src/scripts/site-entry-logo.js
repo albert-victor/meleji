@@ -2,6 +2,7 @@
 export const SITE_ENTRY_LOGO_SRC = '/brand/meleji-entry-logo.png';
 
 /**
+ * Resolve when the entry logo can be shown (on load, not after full decode – decode is slow on mobile).
  * @param {HTMLImageElement | null | undefined} img
  */
 export function whenSiteEntryLogoReady(img) {
@@ -13,37 +14,19 @@ export function whenSiteEntryLogoReady(img) {
 
     const finish = () => {
       img.classList.add('is-ready');
+      if (typeof img.decode === 'function') {
+        img.decode().catch(() => {});
+      }
       resolve();
     };
 
-    const decode = () => {
-      if (typeof img.decode === 'function') {
-        img.decode().then(finish).catch(finish);
-      } else {
-        finish();
-      }
-    };
-
     if (img.complete && img.naturalWidth > 0) {
-      decode();
+      finish();
       return;
     }
 
-    img.addEventListener(
-      'load',
-      () => {
-        decode();
-      },
-      { once: true },
-    );
-
-    img.addEventListener(
-      'error',
-      () => {
-        finish();
-      },
-      { once: true },
-    );
+    img.addEventListener('load', finish, { once: true });
+    img.addEventListener('error', finish, { once: true });
 
     if (!img.getAttribute('src')) {
       img.src = SITE_ENTRY_LOGO_SRC;

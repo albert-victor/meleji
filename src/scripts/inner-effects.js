@@ -27,4 +27,8 @@ export function initInnerEffects(root = document) {
   if (document.querySelector('.inner-page--foundation')) {
     import('./foundation-page.js').then((m) => m.initFoundationPage());
   }
+
+  if (document.querySelector('.inner-page--booking[data-booking-glass]')) {
+    import('./booking-glass.js').then((m) => m.initBookingGlassPage());
+  }
 }

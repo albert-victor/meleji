@@ -129,13 +129,13 @@
 
 .btn--ghost {
   --btn-fg: var(--color-text-inverse);
-  --btn-border: rgb(255 255 255 / 0.72);
-  background: transparent;
-  box-shadow: none;
+  --btn-border: rgb(255 255 255 / 0.88);
+  background: rgb(255 255 255 / 0.06);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.22);
   text-transform: none;
   letter-spacing: 0.02em;
   font-family: var(--font-body);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .btn--ghost::before,

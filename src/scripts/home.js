@@ -16,6 +16,7 @@ import {
 import { bindVisibleInterval } from './visibility-interval.js';
 import { runWhenVisible } from './run-when-visible.js';
 import { mountHeroStaySearch } from '../components/home-hero-stay-search.js';
+import { mountHomeGalleryHighlights } from '../components/home-gallery-highlights.js';
 
 function hydrateHomeImages() {
   document.querySelectorAll('[data-home-img]').forEach((img) => {
@@ -377,6 +378,7 @@ export function initHome() {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   initScrollRevealObserver();
   hydrateHomeImages();
+  mountHomeGalleryHighlights();
   initHeaderScrollState();
   mountHeroStaySearch(document.querySelector('[data-hero-stay-search]'));
   initHomeStayCards();
@@ -397,6 +399,7 @@ export function initHome() {
   );
   observeRevealTargets(document.querySelector('.site-footer'));
   observeRevealTargets(document.querySelector('[data-home-moments]'));
+  observeRevealTargets(document.querySelector('.home-gallery-highlights'));
   observeRevealTargets(document.querySelector('.visit-cta'));
   revealLandingStack(document);
   flushVisibleReveals(document);

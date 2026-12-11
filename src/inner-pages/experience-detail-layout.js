@@ -158,9 +158,6 @@ export function renderCoffeeExperiencePage(experience) {
     ${renderCoffeePhotoShowcase()}
     ${renderCoffeeJourney()}
     ${renderExperienceDetailsSplit(experience)}
-    <section class="inner-section container">
-      <p class="text-muted text-small">Materuni and other day-trip coffee tours are listed separately under safaris.</p>
-    </section>
     ${renderRelatedExperiences(experience.slug)}`;
 }
 

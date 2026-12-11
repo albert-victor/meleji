@@ -153,9 +153,9 @@ export const HERO_SLIDES = [
     key: 'roomDeluxe',
     alt: 'Deluxe room interior at Meleji Homestays',
     floatShared: 'roomShared',
-    floatOutdoor: 'expCoffee',
+    floatOutdoor: 'actCoffee2',
     floatSharedAlt: 'Shared accommodation at Meleji Homestays',
-    floatOutdoorAlt: 'Coffee on the homestay veranda',
+    floatOutdoorAlt: 'Coffee stations along the homestay tour route',
   },
 ];
 

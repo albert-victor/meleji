@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="Preview: Meleji loader exits upward and the page appears underneath." />
+  <title>Entry exit · lift up reveal | Meleji Homestays</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Lexend:wght@300;400;500;600;700&family=Libre+Bodoni:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/styles/entry-exit-preview.css" />
+  <script type="module" src="/src/scripts/main.js"></script>
+</head>
+<body class="page page--entry-exit-preview" data-chrome="on" data-footer="compact">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <main id="main-content" class="page__main" tabindex="-1">
+    <div class="container eep-page" data-exit-preview>
+      <header class="eep-intro">
+        <p class="eep-kicker">Site entry · exit animation</p>
+        <h1>Loader inapanda juu, page inaonekana chini</h1>
+        <p class="eep-lead">
+          Badala ya <strong>kufifia tu</strong>, sheet ya cream inasonga juu (curtain lift) na ukurasa halisi unaingia chini.
+          Loader ndani ni <strong>N5 pulse march</strong> (ile tuliyo na site sasa).
+        </p>
+        <p class="eep-note">
+          Jaribu <strong>Replay</strong> au <strong>Full screen</strong>. Ukichagua moja, andika jina lake (E1, E2, E3) kisha <code>implement</code>.
+        </p>
+      </header>
+
+      <section class="eep-grid" aria-labelledby="eep-grid-title">
+        <h2 id="eep-grid-title" class="visually-hidden">Exit animation options</h2>
+
+        <article class="eep-card eep-card--featured" data-exit-variant="e2">
+          <div class="eep-card__head">
+            <span class="eep-card__tag">E2 · Lift + page breath (recommended)</span>
+            <button type="button" class="eep-replay" data-exit-replay="e2">Replay</button>
+          </div>
+          <p class="eep-card__label">Cream inapanda juu; hero chini inaanza kidogo chini na kubwa, kisha settle.</p>
+          <div class="eep-stage eep-stage--breathe" data-exit-stage="e2">
+            <div class="eep-stage__page" aria-hidden="true">
+              <div class="eep-mock">
+                <p class="eep-mock__eyebrow">Meleji Homestays · Arusha</p>
+                <h3 class="eep-mock__title">Stay with hosts.<br /><em>Explore the north.</em></h3>
+              </div>
+            </div>
+            <div class="m-load m-load--n5 m-load--logo-wave m-load--exit-lift" data-exit-loader="e2" aria-hidden="true">
+              <div class="m-load__cream m-load__cream--shadow"></div>
+              <div class="m-load__stack">
+                <div class="m-load__logo-top">
+                  <img class="m-load__logo m-load__logo--entry" data-exit-logo alt="" width="120" height="120" decoding="async" />
+                </div>
+                <div class="m-load__dots m-load__dots--lux m-load__dots--pulse" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="btn btn--primary btn--round eep-card__fs" data-exit-fullscreen="e2">
+            Full screen · E2
+          </button>
+        </article>
+
+        <article class="eep-card" data-exit-variant="e1">
+          <div class="eep-card__head">
+            <span class="eep-card__tag">E1 · Clean curtain lift</span>
+            <button type="button" class="eep-replay" data-exit-replay="e1">Replay</button>
+          </div>
+          <p class="eep-card__label">Safi: sheet inapanda juu, page inaonekana mara moja (hakuna scale).</p>
+          <div class="eep-stage" data-exit-stage="e1">
+            <div class="eep-stage__page" aria-hidden="true">
+              <div class="eep-mock">
+                <p class="eep-mock__eyebrow">Under the loader</p>
+                <h3 class="eep-mock__title">Your page<br /><em>waits here.</em></h3>
+              </div>
+            </div>
+            <div class="m-load m-load--n5 m-load--logo-wave m-load--exit-lift m-load--exit-lift-plain" data-exit-loader="e1" aria-hidden="true">
+              <div class="m-load__cream"></div>
+              <div class="m-load__stack">
+                <div class="m-load__logo-top">
+                  <img class="m-load__logo m-load__logo--entry" data-exit-logo alt="" width="120" height="120" decoding="async" />
+                </div>
+                <div class="m-load__dots m-load__dots--lux m-load__dots--pulse" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="btn btn--ghost btn--round btn--ghost-cream eep-card__fs" data-exit-fullscreen="e1">
+            Full screen · E1
+          </button>
+        </article>
+
+        <article class="eep-card" data-exit-variant="e3">
+          <div class="eep-card__head">
+            <span class="eep-card__tag">E3 · Logo lifts, then sheet</span>
+            <button type="button" class="eep-replay" data-exit-replay="e3">Replay</button>
+          </div>
+          <p class="eep-card__label">Logo + dots zinasonga juu kidogo, kisha cream nzima inafuata (stagger creative).</p>
+          <div class="eep-stage eep-stage--breathe" data-exit-stage="e3">
+            <div class="eep-stage__page" aria-hidden="true">
+              <div class="eep-mock eep-mock--warm">
+                <p class="eep-mock__eyebrow">Creative beat</p>
+                <h3 class="eep-mock__title">Mark inaenda juu,<br /><em>kisha curtain.</em></h3>
+              </div>
+            </div>
+            <div class="m-load m-load--n5 m-load--logo-wave m-load--exit-lift m-load--exit-lift-stagger" data-exit-loader="e3" aria-hidden="true">
+              <div class="m-load__cream m-load__cream--shadow"></div>
+              <div class="m-load__stack">
+                <div class="m-load__logo-top">
+                  <img class="m-load__logo m-load__logo--entry" data-exit-logo alt="" width="120" height="120" decoding="async" />
+                </div>
+                <div class="m-load__dots m-load__dots--lux m-load__dots--pulse" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="btn btn--ghost btn--round btn--ghost-cream eep-card__fs" data-exit-fullscreen="e3">
+            Full screen · E3
+          </button>
+        </article>
+      </section>
+
+      <aside class="eep-compare">
+        <h2>Leo (production)</h2>
+        <p>Loader inafifia (<code>opacity</code>) na page inaonekana ghafla. Hapa tunajaribu <strong>translateY(-100%)</strong> kwenye cream overlay.</p>
+        <p class="eep-compare__link">
+          <a class="text-link" href="/pages/loading-preview/">Loading dot styles (N3 / N5 / N6) <span aria-hidden="true">→</span></a>
+        </p>
+      </aside>
+    </div>
+
+    <div class="eep-fs" data-eep-fs="e1" hidden inert aria-hidden="true">
+      <div class="eep-fs__page" aria-hidden="true">
+        <div class="eep-fs__mock">
+          <p class="eep-fs__eyebrow">E1 · curtain lift</p>
+          <h2 class="eep-fs__title">Meleji Homestays</h2>
+          <p class="eep-fs__sub">Page iko chini ya cream. Sheet inapanda juu.</p>
+        </div>
+      </div>
+      <div
+        class="m-load m-load--n5 m-load--fullscreen m-load--logo-wave m-load--exit-lift m-load--exit-lift-plain"
+        data-exit-loader-fs="e1"
+        role="status"
+        aria-live="polite"
+        aria-label="Loading Meleji Homestays"
+      >
+        <div class="m-load__cream"></div>
+        <div class="m-load__stack m-load__stack--full">
+          <div class="m-load__logo-top">
+            <img class="m-load__logo m-load__logo--entry m-load__logo--entry-full" data-exit-logo-fs alt="" width="160" height="160" decoding="async" />
+          </div>
+          <div class="m-load__dots m-load__dots--lux m-load__dots--pulse m-load__dots--lux-full" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="eep-fs" data-eep-fs="e2" hidden inert aria-hidden="true">
+      <div class="eep-fs__page eep-fs__page--breathe" aria-hidden="true">
+        <div class="eep-fs__mock">
+          <p class="eep-fs__eyebrow">E2 · lift + breath</p>
+          <h2 class="eep-fs__title">Karibu Meleji</h2>
+          <p class="eep-fs__sub">Hero inaingia polepole wakati loader inaondoka juu.</p>
+        </div>
+      </div>
+      <div
+        class="m-load m-load--n5 m-load--fullscreen m-load--logo-wave m-load--exit-lift"
+        data-exit-loader-fs="e2"
+        role="status"
+        aria-live="polite"
+        aria-label="Loading Meleji Homestays"
+      >
+        <div class="m-load__cream m-load__cream--shadow"></div>
+        <div class="m-load__stack m-load__stack--full">
+          <div class="m-load__logo-top">
+            <img class="m-load__logo m-load__logo--entry m-load__logo--entry-full" data-exit-logo-fs alt="" width="160" height="160" decoding="async" />
+          </div>
+          <div class="m-load__dots m-load__dots--lux m-load__dots--pulse m-load__dots--lux-full" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="eep-fs" data-eep-fs="e3" hidden inert aria-hidden="true">
+      <div class="eep-fs__page eep-fs__page--breathe" aria-hidden="true">
+        <div class="eep-fs__mock">
+          <p class="eep-fs__eyebrow">E3 · stagger lift</p>
+          <h2 class="eep-fs__title">Logo kwanza</h2>
+          <p class="eep-fs__sub">Kisha sheet nzima inafuata.</p>
+        </div>
+      </div>
+      <div
+        class="m-load m-load--n5 m-load--fullscreen m-load--logo-wave m-load--exit-lift m-load--exit-lift-stagger"
+        data-exit-loader-fs="e3"
+        role="status"
+        aria-live="polite"
+        aria-label="Loading Meleji Homestays"
+      >
+        <div class="m-load__cream m-load__cream--shadow"></div>
+        <div class="m-load__stack m-load__stack--full">
+          <div class="m-load__logo-top">
+            <img class="m-load__logo m-load__logo--entry m-load__logo--entry-full" data-exit-logo-fs alt="" width="160" height="160" decoding="async" />
+          </div>
+          <div class="m-load__dots m-load__dots--lux m-load__dots--pulse m-load__dots--lux-full" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

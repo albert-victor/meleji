@@ -3,7 +3,8 @@ import { SITE_ENTRY_LOGO_SRC, whenSiteEntryLogoReady } from './site-entry-logo.j
 const NAV_KEY = 'meleji:nav';
 /** Safety cap only: loader stays until load or this limit, not a fixed minimum duration. */
 const MAX_PAGE_WAIT_MS = 8000;
-const LEAVE_FADE_MS = 460;
+/** E2 exit: curtain lift duration (keep in sync with site-entry.css). */
+const LEAVE_LIFT_MS = 480;
 
 let overlayEl = null;
 let shown = false;
@@ -14,7 +15,10 @@ function prefersReducedMotion() {
 }
 
 function isPreviewPage() {
-  return document.body.classList.contains('page--loading-preview');
+  return (
+    document.body.classList.contains('page--loading-preview') ||
+    document.body.classList.contains('page--entry-exit-preview')
+  );
 }
 
 function shouldShowEntry() {
@@ -34,7 +38,7 @@ function ensureOverlay() {
     overlayEl.setAttribute('aria-live', 'polite');
     overlayEl.setAttribute('aria-label', 'Loading Meleji Homestays');
     overlayEl.innerHTML = `
-      <div class="site-entry__cream"></div>
+      <div class="site-entry__cream site-entry__cream--lift-edge"></div>
       <div class="site-entry__stack">
         <div class="site-entry__logo-wrap">
           <img class="site-entry__logo" src="${SITE_ENTRY_LOGO_SRC}" alt="" width="512" height="512" decoding="async" fetchpriority="high" loading="eager" />
@@ -158,8 +162,9 @@ export function dismissSiteEntry() {
       return;
     }
 
+    document.documentElement.classList.add('meleji-entry-revealing');
     overlayEl.classList.add('is-leaving');
-    window.setTimeout(finish, LEAVE_FADE_MS);
+    window.setTimeout(finish, LEAVE_LIFT_MS);
   };
 
   if (reduced) {
@@ -176,6 +181,7 @@ function hideEntryOverlay() {
   const el = overlayEl || document.getElementById('site-entry');
   if (!el) return;
   el.classList.remove('is-active', 'is-leaving', 'is-logo-ready');
+  el.style.transform = '';
   el.hidden = true;
   el.setAttribute('aria-hidden', 'true');
   el.querySelector('.site-entry__logo')?.classList.remove('is-ready');
@@ -183,7 +189,12 @@ function hideEntryOverlay() {
 
 function releasePageShell() {
   hideEntryOverlay();
-  document.documentElement.classList.remove('meleji-entry-pending', 'meleji-entry-active', 'meleji-inner-pending');
+  document.documentElement.classList.remove(
+    'meleji-entry-pending',
+    'meleji-entry-active',
+    'meleji-entry-revealing',
+    'meleji-inner-pending',
+  );
   document.body.classList.remove('is-site-entry');
   window.__melejiBootReleased = true;
 }

@@ -57,7 +57,9 @@ runWhenDomReady(() => {
 
   if (
     document.body.dataset.chrome !== 'off' &&
-    !document.body.classList.contains('page--loading-preview')
+    !document.body.classList.contains('page--loading-preview') &&
+    !document.body.classList.contains('page--entry-exit-preview') &&
+    !document.body.classList.contains('page--whatsapp-widget-demo')
   ) {
     import('./whatsapp-widget.js').then((module) => module.initWhatsAppWidget());
   }
@@ -75,12 +77,20 @@ runWhenDomReady(() => {
     bootTasks.push(import('./cards-journey-demo.js').then((module) => module.initCardsJourneyDemo()));
   }
 
+  if (document.body.classList.contains('page--whatsapp-widget-demo')) {
+    bootTasks.push(import('./whatsapp-widget-demo.js').then((module) => module.initWhatsAppWidgetDemo()));
+  }
+
   if (document.body.classList.contains('page--card-style-preview')) {
     bootTasks.push(import('./card-style-preview.js').then((module) => module.initCardStylePreview()));
   }
 
   if (document.body.classList.contains('page--loading-preview')) {
     bootTasks.push(import('./loading-preview.js').then((module) => module.initLoadingPreview()));
+  }
+
+  if (document.body.classList.contains('page--entry-exit-preview')) {
+    bootTasks.push(import('./entry-exit-preview.js').then((module) => module.initEntryExitPreview()));
   }
 
   if (document.body.classList.contains('page--scroll-demo') && document.body.dataset.scrollVariant) {

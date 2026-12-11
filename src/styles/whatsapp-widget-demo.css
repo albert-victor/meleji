@@ -1,0 +1,323 @@
+.page--whatsapp-widget-demo .page__main {
+  padding-block: clamp(2rem, 5vw, 3.5rem);
+  background: var(--color-surface);
+}
+
+.wa-demo-page {
+  padding-bottom: var(--space-10);
+}
+
+.wa-demo-hero {
+  max-width: 40rem;
+  margin-bottom: clamp(var(--space-8), 5vw, var(--space-10));
+}
+
+.wa-demo-hero h1 {
+  margin: 0.35rem 0 0.75rem;
+  font-family: var(--font-heading);
+  font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+  font-weight: 500;
+  line-height: 1.12;
+}
+
+.wa-demo-hero__lead {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--color-text-muted);
+}
+
+.wa-demo-grid {
+  display: grid;
+  gap: clamp(1.25rem, 3vw, 1.75rem);
+}
+
+@media (min-width: 900px) {
+  .wa-demo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.wa-demo-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  border: 1px solid color-mix(in srgb, var(--color-brand-brown) 12%, transparent);
+  background: var(--color-neutral-0);
+  box-shadow: 0 14px 36px rgb(60 42 33 / 0.06);
+}
+
+.wa-demo-card__kicker {
+  margin: 0;
+  font-family: var(--font-label);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-brand-terracotta);
+}
+
+.wa-demo-card__title {
+  margin: 0.25rem 0 0.35rem;
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.wa-demo-card__note {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+.wa-demo-stage {
+  position: relative;
+  min-height: 10.5rem;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: linear-gradient(165deg, var(--color-cream) 0%, var(--color-ivory) 55%, var(--color-neutral-100) 100%);
+  border: 1px solid var(--color-border);
+}
+
+.wa-demo-stage__chrome {
+  display: flex;
+  gap: 0.35rem;
+  padding: 0.5rem 0.65rem;
+  background: rgb(255 255 255 / 0.65);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.wa-demo-stage__chrome span {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--color-neutral-200);
+}
+
+.wa-demo-stage__content {
+  padding: 0.85rem 1rem 3.25rem;
+}
+
+.wa-demo-stage__eyebrow {
+  margin: 0 0 0.65rem;
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-brand-brown-muted);
+}
+
+.wa-demo-stage__line {
+  height: 0.35rem;
+  margin: 0 0 0.4rem;
+  max-width: 72%;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-brand-brown) 10%, transparent);
+}
+
+.wa-demo-stage__line--short {
+  max-width: 48%;
+}
+
+.wa-demo-stage__dock {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  display: flex;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+
+/* —— Shared bar shell (matches live widget markup) —— */
+
+.wa-demo-launch--bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.15rem;
+  padding: 0.3rem 0.7rem 0.3rem 0.55rem;
+  border-radius: 999px;
+  border: 0;
+  font-size: 0.75rem;
+  font-weight: 500;
+  font-family: var(--font-body);
+  cursor: default;
+  pointer-events: auto;
+}
+
+.wa-demo-launch--bar .fa-whatsapp {
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+/* Current (production today) */
+
+.wa-demo-launch--current {
+  background: #25d366;
+  color: #fff;
+  box-shadow: none;
+}
+
+.wa-demo-launch--current .fa-whatsapp {
+  animation: wa-demo-icon-wobble 3.2s ease-in-out infinite;
+}
+
+.wa-demo-launch--current.is-anim-preview,
+.wa-demo-launch--current {
+  animation: wa-demo-float 6.5s ease-in-out infinite;
+}
+
+@keyframes wa-demo-icon-wobble {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+
+  35% {
+    transform: scale(1.06) rotate(-5deg);
+  }
+
+  70% {
+    transform: scale(1.04) rotate(4deg);
+  }
+}
+
+@keyframes wa-demo-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(0, -0.35rem, 0);
+  }
+}
+
+/* B1 – refined green bar */
+
+.wa-demo-launch--b1 {
+  color: #fff;
+  background: linear-gradient(128deg, #34dd78 0%, #1faa52 48%, #178f47 100%);
+  box-shadow:
+    0 10px 22px rgb(23 143 71 / 0.32),
+    0 2px 6px rgb(60 42 33 / 0.12),
+    0 0 0 1px rgb(255 255 255 / 0.22) inset;
+}
+
+.wa-demo-launch--b1.is-anim-preview {
+  animation: wa-demo-float-soft 7s ease-in-out infinite, wa-demo-glow-green 3.5s ease-in-out infinite;
+}
+
+@keyframes wa-demo-float-soft {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(0, -0.22rem, 0);
+  }
+}
+
+@keyframes wa-demo-glow-green {
+  0%,
+  100% {
+    filter: brightness(1);
+  }
+
+  50% {
+    filter: brightness(1.05);
+  }
+}
+
+.wa-demo-launch--b1 .fa-whatsapp {
+  opacity: 0.98;
+}
+
+/* B1 as on live site (gradient only, no shadow) */
+
+.wa-demo-launch--b1-flat {
+  color: #fff;
+  background: linear-gradient(128deg, #34dd78 0%, #1faa52 48%, #178f47 100%);
+  box-shadow: none;
+}
+
+.wa-demo-launch--b1-flat.is-anim-preview {
+  animation: wa-demo-float-soft 7s ease-in-out infinite, wa-demo-glow-green 3.5s ease-in-out infinite;
+}
+
+.wa-demo-launch--b1-flat .fa-whatsapp {
+  opacity: 0.98;
+}
+
+/* B2 – dark bar + soft gradient */
+
+.wa-demo-launch--b2 {
+  color: #fff9f0;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  background: linear-gradient(
+    128deg,
+    #5c4638 0%,
+    var(--color-brand-charcoal-soft) 46%,
+    var(--color-brand-charcoal) 100%
+  );
+  box-shadow:
+    0 5px 14px rgb(26 26 26 / 0.16),
+    0 0 0 1px rgb(255 255 255 / 0.09) inset;
+}
+
+.wa-demo-launch--b2 .fa-whatsapp {
+  color: #5ae08a;
+}
+
+.wa-demo-launch--b2.is-anim-preview {
+  animation: wa-demo-float-soft 7s ease-in-out infinite;
+}
+
+/* B3 – ivory bar */
+
+.wa-demo-launch--b3 {
+  color: var(--color-brand-brown);
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: 500;
+  background: linear-gradient(180deg, var(--color-neutral-0) 0%, var(--color-cream) 100%);
+  border: 1px solid color-mix(in srgb, var(--color-brand-gold) 42%, var(--color-border));
+  box-shadow:
+    0 10px 24px rgb(60 42 33 / 0.11),
+    0 0 0 1px rgb(255 255 255 / 0.9) inset;
+}
+
+.wa-demo-launch--b3 .fa-whatsapp {
+  color: #1faa52;
+}
+
+.wa-demo-launch--b3.is-anim-preview {
+  animation: wa-demo-float-soft 8s ease-in-out infinite;
+  transition: box-shadow 0.35s var(--ease-out), border-color 0.35s var(--ease-out);
+}
+
+.wa-demo-stage__dock:hover .wa-demo-launch--b3.is-anim-preview {
+  border-color: color-mix(in srgb, var(--color-brand-gold) 65%, transparent);
+  box-shadow:
+    0 14px 30px rgb(60 42 33 / 0.14),
+    0 0 0 1px rgb(255 255 255 / 1) inset;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wa-demo-launch--bar {
+    animation: none !important;
+  }
+
+  .wa-demo-launch--bar .fa-whatsapp {
+    animation: none !important;
+  }
+
+  .wa-demo-launch--b2.is-anim-preview::after {
+    animation: none;
+    opacity: 0;
+  }
+}

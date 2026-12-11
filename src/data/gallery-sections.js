@@ -6,6 +6,8 @@ import { HADZABE_TOUR_PHOTOS } from './hadzabe-tour-images.js';
 import { CAR_RENTAL_GALLERY } from './car-rental-gallery.js';
 import { uniqueGalleryTiles } from './gallery-utils.js';
 import { MOMENTS_COFFEE_AND_FIELD_TILES } from './moments-coffee-outdoor-gallery.js';
+import { COFFEE_TOUR_PHOTOS } from './coffee-tour-images.js';
+import { OUR_TEAM_GALLERY } from './team-gallery.js';
 
 /**
  * Mosaic gallery sections – `layout: 'grid'` uses compact tiles; default is collage mosaic.
@@ -36,10 +38,12 @@ export const GALLERY_SECTIONS = [
         alt: photo.alt,
         slot: 'a',
       })),
-      { src: HOME_IMAGES.expCoffee, alt: 'Coffee experience at Meleji Homestays' },
+      ...COFFEE_TOUR_PHOTOS.map((photo) => ({
+        src: photo.src,
+        alt: photo.alt,
+        slot: 'a',
+      })),
       { src: HOME_IMAGES.expFood, alt: 'Guests sharing a Swahili meal' },
-      { src: HOME_IMAGES.actCoffee1, alt: 'Coffee beans at the homestay' },
-      { src: HOME_IMAGES.actCoffee2, alt: 'Coffee beans and roasting setup' },
       { src: HOME_IMAGES.actCoffee3, alt: 'Coffee preparation with hosts' },
       { src: HOME_IMAGES.actSwahili1, alt: 'Swahili food class in the kitchen' },
       { src: HOME_IMAGES.actSwahili2, alt: 'Cooking with local hosts' },
@@ -50,6 +54,19 @@ export const GALLERY_SECTIONS = [
       { src: HOME_IMAGES.specialMoments2, alt: 'Shared time at the homestay' },
       { src: HOME_IMAGES.moments, alt: 'Moments with guests at Meleji' },
     ]),
+  },
+  {
+    eyebrow: 'Meleji team',
+    title: 'Our team',
+    lead: 'Hosts, coordinators, and guides who meet guests in Arusha and on the road.',
+    layout: 'grid',
+    tiles: uniqueGalleryTiles(
+      OUR_TEAM_GALLERY.map((photo) => ({
+        src: photo.src,
+        alt: photo.alt,
+        slot: 'a',
+      })),
+    ),
   },
   {
     eyebrow: 'Cultural visits',

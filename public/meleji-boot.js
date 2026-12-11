@@ -33,23 +33,19 @@
     }
     var finish = function () {
       img.classList.add('is-ready');
+      if (img.decode) {
+        img.decode().catch(function () {});
+      }
       done();
     };
-    var decode = function () {
-      if (img.decode) {
-        img.decode().then(finish).catch(finish);
-      } else {
-        finish();
-      }
-    };
     if (img.complete && img.naturalWidth > 0) {
-      decode();
+      finish();
       return;
     }
     img.addEventListener(
       'load',
       function () {
-        decode();
+        finish();
       },
       { once: true },
     );
@@ -73,7 +69,11 @@
 
   function activateEntryShell() {
     if (!document.documentElement.classList.contains('meleji-entry-pending')) return false;
-    if (document.body && document.body.classList.contains('page--loading-preview')) {
+    if (
+      document.body &&
+      (document.body.classList.contains('page--loading-preview') ||
+        document.body.classList.contains('page--entry-exit-preview'))
+    ) {
       document.documentElement.classList.remove('meleji-entry-pending');
       return true;
     }

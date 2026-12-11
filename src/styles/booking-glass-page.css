@@ -1,0 +1,60 @@
+/* Booking enquiry – full-width hero image, standard form section below (not foundation). */
+
+.inner-page--booking .page-hero.booking-page-hero {
+  min-height: clamp(16rem, 42svh, 22rem);
+  margin-bottom: 0;
+}
+
+.inner-page--booking .booking-page-hero .page-hero__content::before {
+  display: none;
+}
+
+.inner-page--booking .booking-page-hero .page-hero__title {
+  text-shadow: none;
+  max-width: none;
+}
+
+.inner-page--booking .booking-page-hero .page-hero__media img {
+  object-position: center 38%;
+  transform: scale(1.04);
+  transition: transform 1.35s var(--ease-cinematic);
+}
+
+.inner-page--booking.is-booking-ready .booking-page-hero .page-hero__media img {
+  transform: scale(1);
+}
+
+.inner-page--booking .booking-page__enquiry {
+  padding-block: clamp(1.75rem, 5vw, 2.75rem) clamp(2.5rem, 7vw, 3.5rem);
+  background: var(--color-surface-warm, #faf6f0);
+}
+
+.inner-page--booking .contact-enquiry__stage.booking-page__form {
+  max-width: 40rem;
+  margin-inline: auto;
+  opacity: 0;
+  transform: translateY(1.1rem);
+  transition:
+    opacity 0.85s var(--ease-cinematic) 0.08s,
+    transform 0.85s var(--ease-cinematic) 0.08s;
+}
+
+.inner-page--booking.is-booking-ready .booking-page__form {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.inner-page--booking .booking-page__alt {
+  max-width: 40rem;
+  margin: var(--space-4) auto 0;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inner-page--booking .booking-page-hero .page-hero__media img,
+  .inner-page--booking .booking-page__form {
+    transition: none;
+    transform: none;
+    opacity: 1;
+  }
+}

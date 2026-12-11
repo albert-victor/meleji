@@ -60,7 +60,6 @@ export const publishedExperiences = [
       'Meleji tour guide for the full circuit',
       'Seven staged rooms from cherry to cup',
       'Tasting at the end of the route',
-      'Materuni waterfall coffee days are booked under safaris',
     ],
     href: '/pages/experiences/coffee/',
     enquiryHref: '/pages/booking/?experience=coffee',

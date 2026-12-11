@@ -30,6 +30,7 @@ html.meleji-entry-pending #site-entry.site-entry.is-active {
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.45s var(--ease-cinematic), visibility 0.45s var(--ease-cinematic);
+  will-change: transform, opacity;
 }
 
 .site-entry.is-active,
@@ -43,15 +44,60 @@ html.meleji-entry-pending #site-entry.site-entry.is-active {
   background: var(--color-cream, #faf6f0);
 }
 
+.site-entry__cream--lift-edge::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.25rem;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgb(74 47 34 / 0.07));
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.site-entry.is-leaving .site-entry__cream--lift-edge::after {
+  opacity: 1;
+}
+
 .site-entry.is-active {
   opacity: 1;
   visibility: visible;
 }
 
+/* E2: slide cream up; page breathes in underneath (see meleji-entry-revealing). */
 .site-entry.is-leaving {
-  opacity: 0;
-  visibility: hidden;
+  opacity: 1;
+  visibility: visible;
   pointer-events: none;
+  transition: none;
+  animation: site-entry-curtain-lift 0.48s cubic-bezier(0.55, 0, 0.25, 1) forwards;
+}
+
+@keyframes site-entry-curtain-lift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -100%, 0);
+  }
+}
+
+html.meleji-entry-revealing body > :not(#site-entry):not(script) {
+  transform-origin: center top;
+  animation: site-entry-page-breathe 0.45s var(--ease-cinematic) forwards;
+}
+
+@keyframes site-entry-page-breathe {
+  from {
+    opacity: 0.93;
+    transform: scale(1.012) translateY(0.2%);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .site-entry__stack {
@@ -89,7 +135,7 @@ html.meleji-entry-pending #site-entry.site-entry.is-active {
 
 .site-entry.is-logo-ready .site-entry__logo.is-ready {
   visibility: visible;
-  animation: site-entry-logo-pop 0.52s var(--ease-cinematic) forwards;
+  animation: site-entry-logo-pop 0.38s var(--ease-cinematic) forwards;
 }
 
 @keyframes site-entry-logo-pop {
@@ -116,7 +162,7 @@ html.meleji-entry-pending #site-entry.site-entry.is-active {
 }
 
 .site-entry.is-active .site-entry__dots {
-  animation: site-entry-dots-in 0.28s var(--ease-cinematic) 0.28s forwards;
+  animation: site-entry-dots-in 0.22s var(--ease-cinematic) 0.12s forwards;
 }
 
 @keyframes site-entry-dots-in {
@@ -209,6 +255,22 @@ body.is-site-entry {
   .site-entry * {
     animation: none !important;
     transition-duration: 1ms !important;
+  }
+
+  html.meleji-entry-revealing body > :not(#site-entry):not(script) {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .site-entry.is-leaving {
+    animation: site-entry-curtain-lift-reduced 1ms linear forwards;
+  }
+
+  @keyframes site-entry-curtain-lift-reduced {
+    to {
+      transform: translate3d(0, -100%, 0);
+    }
   }
 
   .site-entry.is-logo-ready .site-entry__logo.is-ready {
